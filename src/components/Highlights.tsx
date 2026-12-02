@@ -2,6 +2,10 @@ import { highlights } from '../data/profile';
 import { useLang } from '../useLang';
 import Reveal from './Reveal';
 
+// 명함 그라데이션의 네 색(빨강·주황·파랑·보라)을 순서대로 하나씩.
+// 흰 카드 위에서 또렷하게 읽히도록 같은 색 계열에서 한 단계 진한 값.
+const BRAND = ['#ec4557', '#f2801f', '#3d74e6', '#7c45f2'];
+
 /** 핵심 성과 하이라이트 카드 그리드 (About·Home 공용) */
 export default function Highlights({
   className = '',
@@ -26,7 +30,8 @@ export default function Highlights({
           key={h.label}
         >
           <p
-            className={`font-extrabold tracking-tight whitespace-nowrap text-neutral-900 tabular-nums ${lg ? 'text-3xl leading-none md:text-[2.6rem]' : 'text-2xl leading-tight md:text-3xl'}`}
+            style={{ color: BRAND[i % BRAND.length] }}
+            className={`font-extrabold tracking-tight whitespace-nowrap tabular-nums ${lg ? 'text-3xl leading-none md:text-[2.6rem]' : 'text-2xl leading-tight md:text-3xl'}`}
           >
             {lang === 'en' ? h.valueEn : h.value}
           </p>
