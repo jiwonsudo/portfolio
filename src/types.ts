@@ -4,7 +4,9 @@ export type ProjectCategory =
   | 'App'
   | 'AI'
   | 'Embedded'
-  | 'Simulation';
+  | 'Simulation'
+  | 'Planning'
+  | 'Design';
 
 /** 대표 이미지를 어떤 기기 프레임으로 전시할지 ('default'는 목업 없이 이미지만) */
 export type ProjectDisplay = 'mobile' | 'desktop' | 'default';

@@ -8,7 +8,11 @@ export const categoryOrder: ProjectCategory[] = [
   'AI',
   'Embedded',
   'Simulation',
+  'Planning',
+  'Design',
 ];
+
+const ROLE_TAGS: ProjectCategory[] = ['Planning', 'Design'];
 
 export const categoryMeta: Record<ProjectCategory, CategoryMeta> = {
   Web: { label: 'Web', labelKo: '웹', color: '#2563eb' }, // 블루
@@ -21,6 +25,8 @@ export const categoryMeta: Record<ProjectCategory, CategoryMeta> = {
     labelKo: '시뮬레이션',
     color: '#f97316',
   }, // 오렌지
+  Planning: { label: 'Planning', labelKo: '기획', color: '#0d9488' }, // 틸
+  Design: { label: 'Design', labelKo: '디자인', color: '#e11d48' }, // 로즈
 };
 
 const MONTHS = [
@@ -51,6 +57,7 @@ const ROLE_EN: Record<string, string> = {
   '1인 개발': 'Solo project',
   '기획·UI/UX 디자이너·목업 프론트': 'Planner, UI/UX designer & mock-up front-end',
   프론트엔드: 'Front-end',
+  '서비스 기획·프론트엔드': 'Service planning & front-end',
   '프론트엔드 리더': 'Front-end lead',
   '팀 리더': 'Team lead',
   '웹 파트': 'Web part',
@@ -110,7 +117,7 @@ const projectsMeta: Omit<Project, 'image' | 'gallery'>[] = [
     slug: 'ripple',
     title: 'Ripple',
     titleKo: '리플 | 근처 사람들과 여는 토픽 라운지',
-    categories: ['App'],
+    categories: ['App', 'Design', 'Planning'],
     display: 'mobile',
     date: 'Nov 2026',
     role: '기획·UI/UX 디자이너·목업 프론트',
@@ -142,23 +149,23 @@ const projectsMeta: Omit<Project, 'image' | 'gallery'>[] = [
     slug: 'askeep',
     title: 'ASKeep',
     titleKo: '애즈킵 | 발표 질문 종합 & 지식 자산화',
-    categories: ['Web', 'AI'],
+    categories: ['Planning', 'Web', 'AI'],
     display: 'desktop',
     date: 'Nov 2026',
     context: 'GDGoC on Sangmyung',
-    role: '프론트엔드',
+    role: '서비스 기획·프론트엔드',
     description:
       '청중은 QR로 들어와 슬라이드를 보며 질문하고, AI가 발표 자료를 근거로 먼저 답하며, 끝난 세션은 요약과 함께 아카이브로 남는 발표 Q&A 서비스',
     descriptionEn:
       'A presentation Q&A service: the audience joins by QR and asks while viewing the slides, AI answers first from the deck, and finished sessions are archived with a summary',
     detail:
-      '"Ask freely, Keep forever." 발표가 끝나면 질문은 손을 든 몇 명의 것으로만 끝나고, 좋은 질문과 답은 그 자리에서 휘발됩니다. ASKeep은 이 문제를 풀기 위해 GDGoC on Sangmyung 팀 프로젝트로 만든 프레젠테이션 질문 종합·지식 자산화 서비스로, 팀 프로젝트 3위를 수상했습니다. 발표자가 세션을 만들고 PDF 발표 자료를 올리면, 청중은 발표 화면의 QR·입장 코드·초대 링크로 들어와 각자 화면에서 슬라이드를 넘겨 보며 실명 또는 익명으로 질문합니다. 자료에 있는 내용은 AI가 발표 자료를 근거로 먼저 답하고 근거 슬라이드 페이지를 함께 보여 주며, 발표자 화면에는 \'나도 궁금해요\'를 많이 받은 질문부터 올라옵니다. 세션이 끝나면 AI 요약과 질문·답변이 아카이브에 남아 태그·키워드로 다시 찾아볼 수 있습니다. 백엔드는 Spring Boot·PostgreSQL, AI 서버는 FastAPI에서 multilingual-e5 임베딩과 Gemini로 RAG를 구성했습니다. 저는 프론트엔드를 전담해 초기 세팅부터 배포까지 혼자 맡았습니다. Vite·React 19·TypeScript·Tailwind CSS v4로 디자인 토큰과 공통 컴포넌트를 먼저 깔고, Swagger 명세에 맞춰 axios 클라이언트와 TanStack Query 훅을 도메인별(인증·세션·질문)로 나눠 서버 상태를 관리했습니다. 실시간성은 STOMP 웹소켓으로 세션 시작·종료 이벤트를 받아 캐시를 무효화하고, 질문 목록은 주기적 재조회로 보완했으며, 연결 시간 제한과 재연결 시 질문 다시 받기로 끊김에 대비했습니다. 발표 현장에서 쓰이는 서비스인 만큼 "처음 3초"를 중요하게 봤습니다. 발표 화면에 크게 띄우는 참여 QR과 입장 코드, 링크 공유를 만들고, 카톡 등으로 초대 링크를 보내면 크롤러가 JS를 실행하지 않아도 미리보기가 뜨도록 /join 경로만 별도 정적 HTML로 Vercel rewrite해 OG 태그를 주고 그대로 세션에 입장시키도록 했습니다. 시연 서버(Render 무료)가 잠들어 첫 요청이 1분 가까이 걸리는 문제는 4초 이상 응답이 없으면 "서버가 깨어나는 중"이라고 안내해 고장으로 오해하지 않게 했고, 로그인 토큰 만료를 감지해 안내와 함께 로그인 화면으로 돌려보내도록 했습니다. 이 밖에 AI 답변 마크다운 렌더링, 슬라이드 뷰어, 아카이브 검색·정렬·구조화 요약, 발표자료 원본 PDF 내려받기, 비로그인 랜딩·FAQ·개인정보처리방침, 모바일 최적화까지 구현했습니다. Vitest·Testing Library·MSW로 테스트 환경을 갖추고, GitHub Actions로 PR·main 푸시마다 lint·테스트·빌드를 확인하는 CI를 구성했으며, Vercel Analytics로 사용 지표를 확인했습니다. AI 서버 쪽에서도 업로드 경로 검증과 재처리 시 청크 중복 저장 방지를 직접 수정했습니다.',
+      '"Ask freely, Keep forever." 발표가 끝나면 질문은 손을 든 몇 명의 것으로만 끝나고, 좋은 질문과 답은 그 자리에서 휘발됩니다. ASKeep은 이 문제에서 출발해 제가 서비스 자체를 기획한 발표 질문 종합·지식 자산화 서비스입니다. 문제 정의와 컨셉, 그리고 청중이 QR로 들어와 질문하고, AI가 발표 자료로 먼저 답하고, 끝난 세션이 지식으로 남는 핵심 흐름을 직접 설계했고, 이 기획으로 GDGoC on Sangmyung 팀 프로젝트를 진행해 3위를 수상했습니다. 발표자가 세션을 만들고 PDF 발표 자료를 올리면, 청중은 발표 화면의 QR·입장 코드·초대 링크로 들어와 각자 화면에서 슬라이드를 넘겨 보며 실명 또는 익명으로 질문합니다. 자료에 있는 내용은 AI가 발표 자료를 근거로 먼저 답하고 근거 슬라이드 페이지를 함께 보여 주며, 발표자 화면에는 \'나도 궁금해요\'를 많이 받은 질문부터 올라옵니다. 세션이 끝나면 AI 요약과 질문·답변이 아카이브에 남아 태그·키워드로 다시 찾아볼 수 있습니다. 백엔드는 Spring Boot·PostgreSQL, AI 서버는 FastAPI에서 multilingual-e5 임베딩과 Gemini로 RAG를 구성했습니다. 개발에서는 프론트엔드를 전담해 초기 세팅부터 배포까지 혼자 맡았습니다. Vite·React 19·TypeScript·Tailwind CSS v4로 디자인 토큰과 공통 컴포넌트를 먼저 깔고, Swagger 명세에 맞춰 axios 클라이언트와 TanStack Query 훅을 도메인별(인증·세션·질문)로 나눠 서버 상태를 관리했습니다. 실시간성은 STOMP 웹소켓으로 세션 시작·종료 이벤트를 받아 캐시를 무효화하고, 질문 목록은 주기적 재조회로 보완했으며, 연결 시간 제한과 재연결 시 질문 다시 받기로 끊김에 대비했습니다. 발표 현장에서 쓰이는 서비스인 만큼 "처음 3초"를 중요하게 봤습니다. 발표 화면에 크게 띄우는 참여 QR과 입장 코드, 링크 공유를 만들고, 카톡 등으로 초대 링크를 보내면 크롤러가 JS를 실행하지 않아도 미리보기가 뜨도록 /join 경로만 별도 정적 HTML로 Vercel rewrite해 OG 태그를 주고 그대로 세션에 입장시키도록 했습니다. 시연 서버(Render 무료)가 잠들어 첫 요청이 1분 가까이 걸리는 문제는 4초 이상 응답이 없으면 "서버가 깨어나는 중"이라고 안내해 고장으로 오해하지 않게 했고, 로그인 토큰 만료를 감지해 안내와 함께 로그인 화면으로 돌려보내도록 했습니다. 이 밖에 AI 답변 마크다운 렌더링, 슬라이드 뷰어, 아카이브 검색·정렬·구조화 요약, 발표자료 원본 PDF 내려받기, 비로그인 랜딩·FAQ·개인정보처리방침, 모바일 최적화까지 구현했습니다. Vitest·Testing Library·MSW로 테스트 환경을 갖추고, GitHub Actions로 PR·main 푸시마다 lint·테스트·빌드를 확인하는 CI를 구성했으며, Vercel Analytics로 사용 지표를 확인했습니다. AI 서버 쪽에서도 업로드 경로 검증과 재처리 시 청크 중복 저장 방지를 직접 수정했습니다.',
     detailEn:
-      '"Ask freely, Keep forever." When a talk ends, Q&A belongs to the few who raised their hands, and good questions and answers evaporate on the spot. ASKeep is a presentation Q&A and knowledge-archiving service built as a GDGoC on Sangmyung team project to fix that, and it won 3rd place among the team projects. A presenter creates a session and uploads the PDF deck; the audience joins via the QR code, entry code or invite link on the presentation screen, flips through the slides on their own device and asks questions under their name or anonymously. When the answer is in the deck, AI answers first, grounded in the slides, and shows the source pages; on the presenter\'s screen, the questions with the most "me too" votes rise to the top. When the session ends, an AI summary and the full Q&A are archived and searchable by tag and keyword. The back end is Spring Boot and PostgreSQL, and the AI server runs RAG on FastAPI with multilingual-e5 embeddings and Gemini. I owned the front end on my own, from initial setup to deployment. I started with design tokens and shared components on Vite, React 19, TypeScript and Tailwind CSS v4, then built an axios client and TanStack Query hooks split by domain (auth, session, question) against the Swagger spec to manage server state. For real-time behaviour, a STOMP WebSocket receives session start/end events and invalidates the cache, the question list is backed up by periodic refetching, and a connection timeout plus re-fetching questions on reconnect guard against drops. Since it is used live in a lecture hall, I focused on the first three seconds: a large join QR and entry code for the presentation screen, link sharing, and invite links that show a proper preview in messengers — /join is rewritten on Vercel to a separate static HTML with OG tags, since crawlers do not run JS, and drops the user straight into the session. The demo server (Render free tier) sleeps and can take nearly a minute on the first request, so after 4 seconds without a response the UI explains that the server is waking up instead of looking broken, and expired login tokens are detected and sent back to the login screen with a notice. I also built Markdown rendering for AI answers, the slide viewer, archive search/sort and structured summaries, original-PDF download, the logged-out landing page, FAQ and privacy policy, and mobile optimisation. I set up testing with Vitest, Testing Library and MSW, CI with GitHub Actions that runs lint, tests and build on every PR and push to main, and Vercel Analytics for usage. On the AI server I also fixed upload-path validation and duplicate chunk storage on reprocessing.',
+      '"Ask freely, Keep forever." When a talk ends, Q&A belongs to the few who raised their hands, and good questions and answers evaporate on the spot. ASKeep is a talk Q&A and knowledge-archiving service I planned from scratch to fix that. I defined the problem and the concept, and designed the core flow: the audience joins by QR and asks, AI answers first from the deck, and every finished session stays as knowledge. We built it as a GDGoC on Sangmyung team project on that plan, and it won 3rd place among the team projects. A presenter creates a session and uploads the PDF deck; the audience joins via the QR code, entry code or invite link on the presentation screen, flips through the slides on their own device and asks questions under their name or anonymously. When the answer is in the deck, AI answers first, grounded in the slides, and shows the source pages; on the presenter\'s screen, the questions with the most "me too" votes rise to the top. When the session ends, an AI summary and the full Q&A are archived and searchable by tag and keyword. The back end is Spring Boot and PostgreSQL, and the AI server runs RAG on FastAPI with multilingual-e5 embeddings and Gemini. On the build side, I owned the front end on my own, from initial setup to deployment. I started with design tokens and shared components on Vite, React 19, TypeScript and Tailwind CSS v4, then built an axios client and TanStack Query hooks split by domain (auth, session, question) against the Swagger spec to manage server state. For real-time behaviour, a STOMP WebSocket receives session start/end events and invalidates the cache, the question list is backed up by periodic refetching, and a connection timeout plus re-fetching questions on reconnect guard against drops. Since it is used live in a lecture hall, I focused on the first three seconds: a large join QR and entry code for the presentation screen, link sharing, and invite links that show a proper preview in messengers — /join is rewritten on Vercel to a separate static HTML with OG tags, since crawlers do not run JS, and drops the user straight into the session. The demo server (Render free tier) sleeps and can take nearly a minute on the first request, so after 4 seconds without a response the UI explains that the server is waking up instead of looking broken, and expired login tokens are detected and sent back to the login screen with a notice. I also built Markdown rendering for AI answers, the slide viewer, archive search/sort and structured summaries, original-PDF download, the logged-out landing page, FAQ and privacy policy, and mobile optimisation. I set up testing with Vitest, Testing Library and MSW, CI with GitHub Actions that runs lint, tests and build on every PR and push to main, and Vercel Analytics for usage. On the AI server I also fixed upload-path validation and duplicate chunk storage on reprocessing.',
     contribution:
-      '프론트엔드를 전담해 초기 세팅·디자인 시스템·API 연동·실시간(STOMP)·QR/초대 링크 입장·아카이브·테스트·CI·Vercel 배포까지 혼자 구현했고, AI 서버의 업로드 경로 검증·청크 중복 방지도 수정했습니다.',
+      '서비스 자체를 기획했습니다. 발표 질문이 휘발된다는 문제 정의부터 QR 입장, AI 선답변, 세션 아카이브로 이어지는 핵심 흐름까지 직접 설계했고, 개발에서는 프론트엔드를 전담해 초기 세팅·디자인 시스템·API 연동·실시간(STOMP)·아카이브·테스트·CI·Vercel 배포까지 혼자 구현했습니다.',
     contributionEn:
-      'I owned the front end end-to-end — setup, design system, API integration, real-time (STOMP), QR/invite-link entry, archive, tests, CI and Vercel deployment — and also fixed upload-path validation and duplicate chunks on the AI server.',
+      'I planned the service itself, from the problem (questions vanish after a talk) to the core flow of QR entry, AI-first answers and the session archive. On the build side I owned the front end end-to-end: setup, design system, API integration, real-time (STOMP), archive, tests, CI and Vercel deployment.',
     stack: [
       'React',
       'TypeScript',
@@ -579,6 +586,12 @@ const projectsMeta: Omit<Project, 'image' | 'gallery'>[] = [
 export const projectList: Project[] = projectsMeta.map((meta) => ({
   ...meta,
   // 태그는 항상 알파벳 순으로 정렬 → 통일감 + 첫 태그 색이 포인트 컬러가 된다
-  categories: [...meta.categories].sort(),
+  // 내가 맡은 역할 태그(기획·디자인)를 앞에, 나머지 분야는 예전처럼 알파벳순
+  categories: [...meta.categories].sort((a, b) => {
+    const ra = ROLE_TAGS.indexOf(a);
+    const rb = ROLE_TAGS.indexOf(b);
+    if (ra !== rb) return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb);
+    return a < b ? -1 : a > b ? 1 : 0;
+  }),
   ...imagesFor(meta.slug),
 }));
