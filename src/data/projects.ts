@@ -49,7 +49,7 @@ export function dateSortKey(date: string): number {
 /** 역할(role) 한→영 매핑. 없는 값은 원문 그대로 노출. */
 const ROLE_EN: Record<string, string> = {
   '1인 개발': 'Solo project',
-  '기획·디자인·목업 프론트': 'Planning, design & mock-up front-end',
+  '기획·UI/UX 디자이너·목업 프론트': 'Planner, UI/UX designer & mock-up front-end',
   프론트엔드: 'Front-end',
   '프론트엔드 리더': 'Front-end lead',
   '팀 리더': 'Team lead',
@@ -113,7 +113,7 @@ const projectsMeta: Omit<Project, 'image' | 'gallery'>[] = [
     categories: ['App'],
     display: 'mobile',
     date: 'Nov 2026',
-    role: '기획·디자인·목업 프론트',
+    role: '기획·UI/UX 디자이너·목업 프론트',
     description:
       '지금 같은 장소(약 200m 안)에 있는 사람들과 닉네임만으로 가볍게 이야기하는 위치 기반 토픽 라운지 앱의 iOS 프로토타입',
     descriptionEn:
@@ -123,9 +123,9 @@ const projectsMeta: Omit<Project, 'image' | 'gallery'>[] = [
     detailEn:
       '"Not friends, not total strangers — the people who are here right now." Ripple is a clickable iOS prototype of a location-based topic lounge that connects people who share a space — a lecture hall, a library, a festival — but have no reason to start talking. People within about 200m are called "ripplers"; each place opens a lounge, and when several people start talking about the same thing, a bot suggests a topic room such as #NewJeans, #CampusLunch or #Hackathon. Topic rooms persist after you leave the place, so a conversation that started there can keep going. I owned the product planning, the UI/UX design, and a mock-up front-end that behaves like the real thing. In planning, the thing I cared about most was trust, since the service handles location. The very first screen (the location-permission intro) promises in plain words that precise location is used only to decide who is nearby, stored only as a ~150m zone, and never shown to anyone. Others only ever see your nickname, but a one-time phone verification and a fixed user ID back reporting and blocking, and each room keeps the nickname you first entered with — a balance between anonymity and accountability. Nickname rules allow only Korean and Latin letters and reject lone jamo, barcode-like names and banned words. The design turns the name "ripple" into a visual language. Home is a swimming pool where nearby ripplers float on tubes over a real-time water surface: characters get pushed by waves and bounce off the walls, tapping the screen sends out a ripple from that spot, and the head count printed on the pool floor refracts through the water. Entering a lounge or topic room plays a wave transition that grows from the tapped button, switching light/dark mode spreads the new color as a wave, and a character editor (hair, skin, eyewear, swimsuit, flamingo/dolphin tubes) plus characters peeking in from both edges of the chat give a sense that there are people here even though only nicknames are shown. Past and joined rooms are grouped by place, with mobile interactions made tangible: swipe to leave or mute, swipe to reply, long-press to report or block, and a story-sized share card. The mock-up is built on TanStack Start, React, Tailwind CSS and Framer Motion, iterated quickly with an AI builder (Lovable) and checked on an iPhone 15 (393×852) viewport after every change. Rules that live outside the screen — room history, reply behaviour, nickname/report/block logic, character appearance and pool motion — are split into pure functions and covered by Vitest unit tests, so the intended behaviour does not drift inside the prototype.',
     contribution:
-      '서비스 기획(컨셉·위치 프라이버시 원칙·닉네임/신고·차단 정책)과 UI/UX 디자인, 실제처럼 동작하는 iOS 목업 프론트엔드를 맡았습니다.',
+      '서비스 기획(컨셉·위치 프라이버시 원칙·닉네임/신고·차단 정책)을 하고, 디자이너로서 UI/UX 디자인(파동을 화면 언어로 푼 수영장 홈·전환 모션·캐릭터)을 맡았으며, 실제처럼 동작하는 iOS 목업 프론트엔드까지 만들었습니다.',
     contributionEn:
-      'I owned the product planning (concept, location-privacy principles, nickname/report/block policy), the UI/UX design, and the iOS mock-up front-end that behaves like the real app.',
+      'I owned the product planning (concept, location-privacy principles, nickname/report/block policy), worked as the UI/UX designer (the ripple-themed pool home screen, transition motion and characters), and built the iOS mock-up front-end that behaves like the real app.',
     stack: [
       'React',
       'TypeScript',
