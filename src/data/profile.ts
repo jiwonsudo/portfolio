@@ -34,9 +34,9 @@ export const profile = {
   resume: `${import.meta.env.BASE_URL}resume.pdf`,
   quote: '知之者不如好之者 好之者不如樂之者',
   intro:
-    '프론트엔드를 중심으로, 필요하면 서버·임베디드·시뮬레이션까지 직접 구현하며 제품을 끝까지 완성하는 소프트웨어 엔지니어입니다. 드론 비행제어기(ESP32)부터 로켓 엔진 시뮬레이터(MOC/CFD), 실사용자 1,000명을 넘긴 웹 서비스까지 스스로 만들고 배포해왔습니다. 화면 너머의 흐름을 설계하고, 아이디어를 실제로 동작하는 결과물로 만드는 데 집중합니다.',
+    '프론트엔드를 중심으로, 필요하면 서버·임베디드·시뮬레이션까지 직접 구현하며 제품을 끝까지 완성하는 소프트웨어 엔지니어입니다. 드론 비행제어기(ESP32)부터 로켓 엔진 시뮬레이터(MOC/CFD), 실사용자 1,400명을 넘긴 웹 서비스까지 스스로 만들고 배포해왔습니다. 화면 너머의 흐름을 설계하고, 아이디어를 실제로 동작하는 결과물로 만드는 데 집중합니다.',
   introEn:
-    'A software engineer who works from the frontend but reaches into servers, embedded systems, and simulation to take products all the way to completion. From an ESP32 drone flight controller to a rocket-engine simulator (MOC/CFD) and a web service that passed 1,000 real users, I build and ship things myself. I design the flow beyond the screen and turn ideas into things that actually run.',
+    'A software engineer who works from the frontend but reaches into servers, embedded systems, and simulation to take products all the way to completion. From an ESP32 drone flight controller to a rocket-engine simulator (MOC/CFD) and a web service that passed 1,400 real users, I build and ship things myself. I design the flow beyond the screen and turn ideas into things that actually run.',
 };
 
 /** About·Home에 노출할 핵심 성과 하이라이트 */

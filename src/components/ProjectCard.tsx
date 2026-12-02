@@ -119,7 +119,7 @@ export default function ProjectCard({
           {lang === 'en' ? project.descriptionEn : project.description}
         </p>
         <span
-          className="mt-auto pt-2 text-[11px] font-extrabold uppercase"
+          className="mt-auto pt-2 text-xs font-bold"
           style={{ color: `color-mix(in srgb, ${accent} 48%, black)` }}
         >
           {t('common.viewDetail')}

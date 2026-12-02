@@ -64,10 +64,7 @@ export default function AboutPage() {
         <div className="flex flex-col gap-7 md:flex-row md:items-start md:gap-10">
           <ProfileAvatar alt={lang === 'en' ? profile.name : profile.nameKo} />
           <div className="min-w-0 flex-1">
-            <p className="fade-up text-xs font-extrabold tracking-[0.3em] uppercase text-neutral-500">
-              {t('about.label')}
-            </p>
-            <h1 className="fade-up fade-up-1 mt-4 text-[clamp(2.6rem,8vw,5rem)] leading-none font-extrabold">
+            <h1 className="fade-up fade-up-1 text-[clamp(2.6rem,8vw,5rem)] leading-none font-extrabold">
               <span className="text-neutral-900">
                 {lang === 'en' ? profile.name : profile.nameKo}
               </span>
@@ -85,21 +82,14 @@ export default function AboutPage() {
         {/* 연락 / 외부 링크 — 이메일을 대표 CTA로 강조 */}
         <div className="fade-up fade-up-2 mt-7 flex flex-wrap items-center gap-2.5">
           <a
-            className="group inline-flex h-10 items-center justify-center gap-2 rounded-md bg-neutral-900 px-5 text-sm font-medium text-white shadow-sm transition-colors duration-200 hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+            className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-neutral-900 px-5 text-sm font-bold text-white transition-[background-color,color,transform] duration-200 hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97]"
             href={`mailto:${profile.email}`}
           >
-            <span aria-hidden>✉</span>
             {t('contact.email')}
-            <span
-              aria-hidden
-              className="transition-transform group-hover:translate-x-0.5"
-            >
-              →
-            </span>
           </a>
           {profile.resume ? (
             <a
-              className="inline-flex h-10 items-center justify-center rounded-md border border-neutral-200 bg-white px-5 text-sm font-medium text-neutral-900 shadow-sm transition-colors duration-200 hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+              className="inline-flex h-11 items-center justify-center rounded-full border-[1.5px] border-neutral-900 bg-transparent px-5 text-sm font-bold text-neutral-900 transition-[background-color,color,transform] duration-200 hover:bg-neutral-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97]"
               href={profile.resume}
               onClick={() => trackEvent('resume-click-about', 'Resume · About')}
               rel="noreferrer"
@@ -110,7 +100,7 @@ export default function AboutPage() {
           ) : null}
           {socials.map((s) => (
             <a
-              className="inline-flex h-10 items-center justify-center rounded-md border border-neutral-200 bg-white px-5 text-sm font-medium text-neutral-900 shadow-sm transition-colors duration-200 hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+              className="inline-flex h-11 items-center justify-center rounded-full border-[1.5px] border-neutral-900 bg-transparent px-5 text-sm font-bold text-neutral-900 transition-[background-color,color,transform] duration-200 hover:bg-neutral-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97]"
               href={s.href}
               key={s.label}
               rel="noreferrer"
@@ -163,7 +153,7 @@ export default function AboutPage() {
           <div className="panel fade-up fade-up-3 mt-5">
             <div className="mb-5 flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-[#e11d48]" />
-              <p className="text-xs font-extrabold tracking-[0.2em] uppercase text-[#be123c]">
+              <p className="text-sm font-bold text-[#be123c]">
                 {t('about.certifications')}
               </p>
             </div>
@@ -213,7 +203,7 @@ export default function AboutPage() {
         <div className="panel fade-up fade-up-3 mt-5">
           <div className="mb-1 flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-[#8b5cf6]" />
-            <p className="text-xs font-extrabold tracking-[0.2em] uppercase text-[#7c3aed]">
+            <p className="text-sm font-bold text-[#7c3aed]">
               {t('about.techTitle')}
             </p>
           </div>

@@ -39,14 +39,14 @@ export default function Footer() {
       <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-2.5">
         {/* 모든 버튼 동일한 크기·호버, 색만 다름 (이메일=채움 / 소셜=아웃라인) */}
         <a
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-neutral-900 px-5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-neutral-900 px-5 text-sm font-bold text-white transition-[background-color,color,transform] hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97]"
           href={`mailto:${profile.email}`}
         >
           {t('contact.email')}
         </a>
         {profile.resume ? (
           <a
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-neutral-200 bg-white px-5 text-sm font-medium text-neutral-900 shadow-sm transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-neutral-900 bg-transparent px-5 text-sm font-bold text-neutral-900 transition-[background-color,color,transform] hover:bg-neutral-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97]"
             href={profile.resume}
             onClick={() => trackEvent('resume-click-footer', 'Resume · Footer')}
             rel="noreferrer"
@@ -61,7 +61,7 @@ export default function Footer() {
           { label: 'Blog', href: profile.blog },
         ].map((link) => (
           <a
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-neutral-200 bg-white px-5 text-sm font-medium text-neutral-900 shadow-sm transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-neutral-900 bg-transparent px-5 text-sm font-bold text-neutral-900 transition-[background-color,color,transform] hover:bg-neutral-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97]"
             href={link.href}
             key={link.label}
             rel="noreferrer"

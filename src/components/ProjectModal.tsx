@@ -190,7 +190,7 @@ export default function ProjectModal({
                 style={{ borderColor: accent }}
               >
                 <p
-                  className="text-[10px] font-extrabold tracking-[0.15em] uppercase"
+                  className="text-[10px] font-bold"
                   style={{ color: `color-mix(in srgb, ${accent} 48%, black)` }}
                 >
                   {t('modal.contribution')}
@@ -221,7 +221,7 @@ export default function ProjectModal({
             </div>
 
             {project.githubUrl || project.demoUrl ? (
-              <div className="flex flex-wrap gap-4 pt-1 text-[11px] font-extrabold uppercase">
+              <div className="flex flex-wrap gap-4 pt-1 text-xs font-bold">
                 {project.demoUrl ? (
                   <a
                     className="underline underline-offset-4 transition-opacity hover:opacity-60"

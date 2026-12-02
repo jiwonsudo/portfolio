@@ -25,7 +25,7 @@ export default function Timeline({
           style={{ backgroundColor: accent }}
         />
         <p
-          className="text-xs font-extrabold tracking-[0.2em] uppercase"
+          className="text-sm font-bold"
           style={{ color: `color-mix(in srgb, ${accent} 48%, black)` }}
         >
           {label}
@@ -57,7 +57,7 @@ export default function Timeline({
               </p>
               {entry.cert ? (
                 <button
-                  className="shrink-0 rounded-md border border-neutral-200 px-2 py-0.5 text-[10px] font-medium whitespace-nowrap text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+                  className="shrink-0 rounded-full border border-neutral-200 px-2 py-0.5 text-[10px] font-bold whitespace-nowrap text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
                   onClick={(e) => {
                     e.stopPropagation();
                     setOpenCert(entry.cert!);
@@ -69,7 +69,7 @@ export default function Timeline({
               ) : null}
               {entry.link ? (
                 <a
-                  className="shrink-0 rounded-md border border-neutral-200 px-2 py-0.5 text-[10px] font-medium whitespace-nowrap text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+                  className="shrink-0 rounded-full border border-neutral-200 px-2 py-0.5 text-[10px] font-bold whitespace-nowrap text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
                   href={entry.link.href}
                   rel="noreferrer"
                   target="_blank"

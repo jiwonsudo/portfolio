@@ -28,7 +28,7 @@ export default function Nav() {
           {links.map((link) => (
             <NavLink
               className={({ isActive }) =>
-                `rounded-md px-2.5 py-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:outline-none sm:px-3 ${
+                `rounded-full px-2.5 py-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:outline-none sm:px-3 ${
                   isActive
                     ? 'bg-neutral-100 text-neutral-900'
                     : 'text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900'
@@ -45,13 +45,13 @@ export default function Nav() {
           {/* 언어 토글 */}
           <div
             aria-label="Language"
-            className="ml-1 flex shrink-0 items-center gap-0.5 rounded-md border border-neutral-200 bg-white p-0.5 text-xs"
+            className="ml-1 flex shrink-0 items-center gap-0.5 rounded-full border border-neutral-200 bg-white p-0.5 text-xs"
             role="group"
           >
             {(['ko', 'en'] as Lang[]).map((l) => (
               <button
                 aria-pressed={lang === l}
-                className={`rounded-sm px-2 py-1 font-medium transition-colors focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:outline-none sm:px-2.5 ${
+                className={`rounded-full px-2 py-1 font-bold transition-colors focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:outline-none sm:px-2.5 ${
                   lang === l
                     ? 'bg-neutral-900 text-white'
                     : 'text-neutral-500 hover:text-neutral-900'

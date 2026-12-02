@@ -95,10 +95,7 @@ export default function ProjectsPage() {
     <main className="min-h-svh bg-white text-neutral-900">
       <section className="mx-auto w-full max-w-6xl px-5 pt-32 pb-20 md:px-10 md:pt-40">
         <Reveal>
-          <p className="text-xs font-extrabold tracking-[0.3em] uppercase text-neutral-500">
-            {t('projects.archive')}
-          </p>
-          <h1 className="mt-4 text-[clamp(2.8rem,9vw,5.5rem)] leading-none font-extrabold text-neutral-900">
+          <h1 className="text-[clamp(2.8rem,9vw,5.5rem)] leading-none font-extrabold text-neutral-900">
             {t('projects.works')}
           </h1>
           <p className="mt-6 max-w-2xl text-sm leading-relaxed text-neutral-500 md:text-base">
@@ -116,7 +113,7 @@ export default function ProjectsPage() {
 
               return (
                 <button
-                  className="inline-flex h-8 items-center rounded-md border px-3 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                  className="inline-flex h-9 items-center rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
                   key={tab.key}
                   onClick={() => setFilter(tab.key)}
                   style={
@@ -143,10 +140,10 @@ export default function ProjectsPage() {
             })}
           </div>
 
-          <div className="flex gap-0.5 rounded-md border border-neutral-200 bg-white p-0.5">
+          <div className="flex gap-0.5 rounded-full border-[1.5px] border-neutral-200 bg-white p-0.5">
             {(['newest', 'oldest'] as const).map((order) => (
               <button
-                className={`rounded-sm px-3 py-1.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${
                   sortOrder === order
                     ? 'bg-neutral-900 text-white'
                     : 'text-neutral-500 hover:text-neutral-900'

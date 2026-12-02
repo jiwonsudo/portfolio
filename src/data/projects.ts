@@ -141,7 +141,7 @@ const projectsMeta: Omit<Project, 'image' | 'gallery'>[] = [
   {
     slug: 'askeep',
     title: 'ASKeep',
-    titleKo: '애스킵 | 발표 질문 종합 & 지식 자산화',
+    titleKo: '애즈킵 | 발표 질문 종합 & 지식 자산화',
     categories: ['Web', 'AI'],
     display: 'desktop',
     date: 'Nov 2026',

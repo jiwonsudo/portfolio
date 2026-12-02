@@ -166,7 +166,7 @@ export default function HomePage() {
         />
 
         <div className="relative z-10 max-w-4xl [text-shadow:0_0_1px_rgba(255,255,255,0.5)]">
-          <p className="mb-5 text-xs font-extrabold tracking-[0.3em] uppercase text-neutral-500">
+          <p className="mb-5 text-sm font-bold text-neutral-500">
             {t('home.role')}
           </p>
           <h1
@@ -186,13 +186,13 @@ export default function HomePage() {
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-shadow-none">
             <Link
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-neutral-900 px-6 text-sm font-medium text-white shadow-sm transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-neutral-900 px-6 text-sm font-bold text-white transition-[background-color,color,transform] hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97]"
               to="/projects"
             >
               {t('home.viewProjects')}
             </Link>
             <Link
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-neutral-200 bg-white px-6 text-sm font-medium text-neutral-900 shadow-sm transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-neutral-900 bg-transparent px-6 text-sm font-bold text-neutral-900 transition-[background-color,color,transform] hover:bg-neutral-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97]"
               to="/about"
             >
               {t('home.about')}
@@ -202,7 +202,7 @@ export default function HomePage() {
           {/* 연락 / 외부 링크 — 이메일은 accent 톤의 작은 pill로 구분 */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-shadow-none">
             <a
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-neutral-100 px-4 text-sm font-medium text-neutral-900 shadow-sm transition-colors hover:bg-neutral-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-neutral-100 px-4 text-sm font-bold text-neutral-900 transition-[background-color,color,transform] hover:bg-neutral-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97]"
               href={`mailto:${profile.email}`}
             >
               {t('contact.email')}
@@ -247,10 +247,7 @@ export default function HomePage() {
       <section className="relative snap-start scroll-mt-24 px-6 pt-16 md:pt-20">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <p className="text-xs font-extrabold tracking-[0.3em] uppercase text-neutral-500">
-              {t('home.highlightsOverline')}
-            </p>
-            <h2 className="mt-3 text-[clamp(1.8rem,5vw,3rem)] leading-tight font-extrabold text-neutral-900">
+            <h2 className="text-[clamp(1.8rem,5vw,3rem)] leading-tight font-extrabold text-neutral-900">
               {t('home.highlightsTitle')}
             </h2>
           </Reveal>
@@ -262,10 +259,7 @@ export default function HomePage() {
       {hero ? (
         <section className="relative snap-start scroll-mt-24 px-6 pt-16 pb-24 md:pt-20 md:pb-32">
           <Reveal className="mx-auto max-w-6xl">
-            <p className="text-xs font-extrabold tracking-[0.3em] uppercase text-neutral-500">
-              {t('home.selectedWork')}
-            </p>
-            <h2 className="mt-3 text-[clamp(1.8rem,5vw,3rem)] leading-tight font-extrabold text-neutral-900">
+            <h2 className="text-[clamp(1.8rem,5vw,3rem)] leading-tight font-extrabold text-neutral-900">
               {t('home.featuredTitle')}
             </h2>
 
@@ -349,7 +343,7 @@ export default function HomePage() {
                 </div>
 
                 <button
-                  className="mt-7 inline-flex h-10 items-center justify-center gap-2 rounded-md px-6 text-sm font-medium text-white shadow-sm transition-[filter] hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                  className="mt-7 inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold text-white transition-[filter] hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.97]"
                   onClick={() => setSelected(hero)}
                   style={{ backgroundColor: heroAccent }}
                   type="button"
@@ -372,7 +366,7 @@ export default function HomePage() {
 
             <div className="mt-14 text-center">
               <Link
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-neutral-200 bg-white px-6 text-sm font-medium text-neutral-900 shadow-sm transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-neutral-900 bg-transparent px-6 text-sm font-bold text-neutral-900 transition-[background-color,color,transform] hover:bg-neutral-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97]"
                 to="/projects"
               >
                 {t('home.allProjects')}
@@ -392,7 +386,7 @@ export default function HomePage() {
             {t('contact.ready')}
           </p>
           <a
-            className="mt-8 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-neutral-900 px-6 text-sm font-medium text-white shadow-sm transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+            className="mt-8 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-neutral-900 px-6 text-sm font-bold text-white transition-[background-color,color,transform] hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97]"
             href={`mailto:${profile.email}`}
           >
             {t('contact.email')}
