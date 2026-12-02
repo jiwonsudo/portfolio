@@ -126,7 +126,6 @@ export default function HomePage() {
   const { lang, t, team } = useLang();
   const [selected, setSelected] = useState<Project | null>(null);
 
-  const heroAccent = hero ? categoryMeta[hero.categories[0]].color : '#171717';
   const heroMeta = hero
     ? [hero.date, hero.context, hero.teamSize ? team(hero.teamSize) : null]
         .filter(Boolean)
@@ -343,9 +342,8 @@ export default function HomePage() {
                 </div>
 
                 <button
-                  className="mt-7 inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold text-white transition-[filter] hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.97]"
+                  className="mt-7 inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold bg-neutral-900 text-white transition-[background-color,transform] hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97]"
                   onClick={() => setSelected(hero)}
-                  style={{ backgroundColor: heroAccent }}
                   type="button"
                 >
                   {t('common.viewDetail')}

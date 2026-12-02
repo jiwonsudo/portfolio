@@ -25,21 +25,13 @@ export default function Highlights({
           delay={i * 90}
           key={h.label}
         >
-          <div className="flex items-center gap-1.5 md:gap-2">
-            <span
-              aria-hidden
-              className={`shrink-0 ${lg ? 'text-xl md:text-2xl' : 'text-base md:text-lg'}`}
-            >
-              {h.icon}
-            </span>
-            <p
-              className={`bg-linear-to-r from-[#6366f1] to-[#8b5cf6] bg-clip-text font-extrabold whitespace-nowrap text-transparent ${lg ? 'text-2xl leading-none md:text-4xl' : 'text-xl leading-tight md:text-3xl'}`}
-            >
-              {lang === 'en' ? h.valueEn : h.value}
-            </p>
-          </div>
           <p
-            className={`mt-2 font-extrabold break-keep wrap-break-word text-neutral-900 ${lg ? 'text-base md:text-lg' : 'text-sm'}`}
+            className={`font-extrabold tracking-tight whitespace-nowrap text-neutral-900 tabular-nums ${lg ? 'text-3xl leading-none md:text-[2.6rem]' : 'text-2xl leading-tight md:text-3xl'}`}
+          >
+            {lang === 'en' ? h.valueEn : h.value}
+          </p>
+          <p
+            className={`mt-3 font-extrabold break-keep wrap-break-word text-neutral-900 ${lg ? 'text-base md:text-lg' : 'text-sm'}`}
           >
             {lang === 'en' ? h.labelEn : h.label}
           </p>

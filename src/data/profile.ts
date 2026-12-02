@@ -12,8 +12,6 @@ export type TimelineEntry = {
 };
 
 export type Highlight = {
-  /** 아이콘(이모지) */
-  icon: string;
   value: string;
   valueEn: string;
   label: string;
@@ -42,7 +40,6 @@ export const profile = {
 /** About·Home에 노출할 핵심 성과 하이라이트 */
 export const highlights: Highlight[] = [
   {
-    icon: '👥',
     value: '1,400+',
     valueEn: '1,400+',
     label: '서비스 실사용자 확보',
@@ -51,7 +48,6 @@ export const highlights: Highlight[] = [
     subEn: 'SMU Server Status Viewer',
   },
   {
-    icon: '🏆',
     value: '1위',
     valueEn: '1st',
     label: '해커톤 대상',
@@ -60,7 +56,6 @@ export const highlights: Highlight[] = [
     subEn: 'LIKELION UNIV · SMU',
   },
   {
-    icon: '🎖️',
     value: '우수상',
     valueEn: 'Distinction',
     label: '군 창업경진대회',
@@ -69,7 +64,6 @@ export const highlights: Highlight[] = [
     subEn: "5th Armored Brigade · Commander's Award",
   },
   {
-    icon: '🧩',
     value: '6+',
     valueEn: '6+',
     label: '다룬 분야',
