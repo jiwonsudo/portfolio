@@ -1,15 +1,23 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 
 /** 스크롤로 화면에 들어오면 아래에서 떠오르며 fade-in 되는 래퍼 */
 export default function Reveal({
   children,
   className = '',
   delay = 0,
+  style,
 }: {
   children: ReactNode;
   className?: string;
   /** 등장 지연(ms) */
   delay?: number;
+  style?: CSSProperties;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
@@ -36,7 +44,7 @@ export default function Reveal({
     <div
       className={`reveal ${shown ? 'is-visible' : ''} ${className}`}
       ref={ref}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={delay ? { ...style, transitionDelay: `${delay}ms` } : style}
     >
       {children}
     </div>

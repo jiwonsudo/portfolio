@@ -2,9 +2,14 @@ import { highlights } from '../data/profile';
 import { useLang } from '../useLang';
 import Reveal from './Reveal';
 
-// 명함 그라데이션의 네 색(빨강·주황·파랑·보라)을 순서대로 하나씩.
-// 흰 카드 위에서 또렷하게 읽히도록 같은 색 계열에서 한 단계 진한 값.
-const BRAND = ['#ec4557', '#f2801f', '#3d74e6', '#7c45f2'];
+// 명함 그라데이션의 네 색(빨강·주황·파랑·보라)을 카드마다 하나씩.
+// 바탕은 아주 옅게, 숫자는 같은 색의 깊은 톤(주황은 갈색으로 빠지지 않게 채도를 유지).
+const TONES = [
+  { bg: '#fdeff1', num: '#c8364a' },
+  { bg: '#fff1e6', num: '#d9601f' },
+  { bg: '#ebf1fe', num: '#2b5fd9' },
+  { bg: '#f1edfe', num: '#6640d4' },
+];
 
 /** 핵심 성과 하이라이트 카드 그리드 (About·Home 공용) */
 export default function Highlights({
@@ -25,12 +30,13 @@ export default function Highlights({
     <div className={`grid ${grid} gap-3 md:gap-4 ${className}`}>
       {highlights.map((h, i) => (
         <Reveal
-          className={`rounded-xl border border-neutral-200 bg-white shadow-sm ${lg ? 'p-6 md:p-7' : 'p-5'}`}
+          className={`rounded-xl ${lg ? 'p-6 md:p-7' : 'p-5'}`}
           delay={i * 90}
+          style={{ backgroundColor: TONES[i % TONES.length].bg }}
           key={h.label}
         >
           <p
-            style={{ color: BRAND[i % BRAND.length] }}
+            style={{ color: TONES[i % TONES.length].num }}
             className={`font-extrabold tracking-tight whitespace-nowrap tabular-nums ${lg ? 'text-3xl leading-none md:text-[2.6rem]' : 'text-2xl leading-tight md:text-3xl'}`}
           >
             {lang === 'en' ? h.valueEn : h.value}
