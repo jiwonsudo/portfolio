@@ -185,17 +185,11 @@ export default function ProjectModal({
             </div>
 
             {project.contribution ? (
-              <div
-                className="rounded-xl border-l-4 bg-neutral-50 py-3 pr-4 pl-4"
-                style={{ borderColor: accent }}
-              >
-                <p
-                  className="text-[10px] font-bold"
-                  style={{ color: `color-mix(in srgb, ${accent} 48%, black)` }}
-                >
+              <div>
+                <h3 className="text-sm font-bold text-neutral-900">
                   {t('modal.contribution')}
-                </p>
-                <p className="mt-1 text-sm leading-relaxed font-semibold text-neutral-800 break-keep">
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-neutral-700 break-keep">
                   {lang === 'en'
                     ? (project.contributionEn ?? project.contribution)
                     : project.contribution}
@@ -224,12 +218,9 @@ export default function ProjectModal({
               <div className="flex flex-wrap gap-4 pt-1 text-xs font-bold">
                 {project.demoUrl ? (
                   <a
-                    className="underline underline-offset-4 transition-opacity hover:opacity-60"
+                    className="text-neutral-900 underline underline-offset-4 transition-opacity hover:opacity-60"
                     href={project.demoUrl}
                     rel="noreferrer"
-                    style={{
-                      color: `color-mix(in srgb, ${accent} 48%, black)`,
-                    }}
                     target="_blank"
                   >
                     {project.demoLabel ?? 'Demo'} ↗
