@@ -64,16 +64,13 @@ export default function AboutPage() {
         <div className="flex flex-col gap-7 md:flex-row md:items-start md:gap-10">
           <ProfileAvatar alt={lang === 'en' ? profile.name : profile.nameKo} />
           <div className="min-w-0 flex-1">
-            <h1 className="fade-up fade-up-1 text-[clamp(2.6rem,8vw,5rem)] leading-none font-extrabold">
-              <span className="text-neutral-900">
-                {lang === 'en' ? profile.name : profile.nameKo}
-              </span>
-              <span className="text-[#8a8a8a]">
-                {' · '}
+            <h1 className="fade-up fade-up-1 text-2xl leading-tight font-bold text-neutral-900 md:text-[1.75rem]">
+              {lang === 'en' ? profile.name : profile.nameKo}
+              <span className="ml-2 text-base font-medium text-neutral-500 md:text-lg">
                 {lang === 'en' ? profile.nameKo : profile.name}
               </span>
             </h1>
-            <p className="fade-up fade-up-2 mt-6 max-w-2xl text-base leading-relaxed text-neutral-600 md:text-lg break-keep">
+            <p className="fade-up fade-up-2 mt-4 max-w-2xl text-base leading-relaxed text-neutral-600 md:text-lg break-keep">
               {lang === 'en' ? profile.introEn : profile.intro}
             </p>
           </div>
@@ -160,7 +157,7 @@ export default function AboutPage() {
             <div className="flex flex-wrap gap-2.5">
               {credentials.map((c) => {
                 const chipClass =
-                  'inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-white/70 px-4 py-2.5 backdrop-blur';
+                  'inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2.5';
                 const content = (
                   <>
                     <span className="text-[10px] font-bold text-[#be123c]">
@@ -262,12 +259,12 @@ export default function AboutPage() {
       <Footer />
 
       <style>{`
+        /* 홈의 성과·프로젝트 카드와 같은 모양: 흰 바탕 + 회색 테두리 + 얕은 그림자 */
         .panel {
-          border-radius: 1.5rem;
-          border: 1px solid rgba(255, 255, 255, 0.6);
-          /* 모바일은 backdrop-filter가 비싸 불투명 배경으로 대체(아래 md에서 blur 적용) */
-          background: rgba(255, 255, 255, 0.94);
-          box-shadow: 0 10px 44px rgba(80, 70, 160, 0.1);
+          border-radius: 1rem;
+          border: 1px solid #e5e5e5;
+          background: #ffffff;
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
           padding: 1.5rem;
         }
         .blob {
@@ -276,11 +273,7 @@ export default function AboutPage() {
           filter: blur(34px);
         }
         @media (min-width: 768px) {
-          .panel {
-            padding: 2rem;
-            background: rgba(255, 255, 255, 0.72);
-            backdrop-filter: blur(14px);
-          }
+          .panel { padding: 2rem; }
           .blob { filter: blur(52px); will-change: transform; }
           .float-a { animation: float-a 14s ease-in-out infinite; }
           .float-b { animation: float-b 17s ease-in-out infinite; }
