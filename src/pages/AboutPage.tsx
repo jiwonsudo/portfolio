@@ -184,7 +184,10 @@ export default function AboutPage() {
                   >
                     {content}
                     <span className="text-[10px] font-medium text-neutral-500">
-                      {t('about.certConfirm')} ↗
+                      {c.kindEn === 'Language'
+                        ? t('about.scoreConfirm')
+                        : t('about.licenseConfirm')}{' '}
+                      ↗
                     </span>
                   </button>
                 ) : (
