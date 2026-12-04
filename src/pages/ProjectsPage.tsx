@@ -55,13 +55,15 @@ const matches = (project: Project, filter: Filter) =>
           : project.categories.includes(filter);
 
 const filterColor = (filter: Filter) =>
-  filter === 'All' || isRole(filter)
+  filter === 'All'
     ? '#171717'
-    : filter === 'Team'
-      ? '#2563eb'
-      : filter === 'Solo'
-        ? '#525252'
-        : categoryMeta[filter].color;
+    : isRole(filter)
+      ? roleMeta[roleOf(filter)].color
+      : filter === 'Team'
+        ? '#2563eb'
+        : filter === 'Solo'
+          ? '#525252'
+          : categoryMeta[filter].color;
 type SortOrder = 'newest' | 'oldest';
 
 const BATCH = 6; // 한 번에 노출/추가할 카드 수

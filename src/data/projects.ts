@@ -81,18 +81,25 @@ export const roleOrder: RoleTag[] = [
   'Lead',
 ];
 
-export const roleMeta: Record<RoleTag, { ko: string; en: string }> = {
-  Frontend: { ko: '프론트엔드', en: 'Front-end' },
-  Backend: { ko: '백엔드', en: 'Back-end' },
-  AppDev: { ko: '앱 개발', en: 'App dev' },
-  AIData: { ko: 'AI·데이터', en: 'AI & data' },
-  EmbeddedDev: { ko: '임베디드 프로그래밍', en: 'Embedded programming' },
-  Hardware: { ko: '하드웨어 제작', en: 'Hardware build' },
-  SimulationDev: { ko: '시뮬레이션', en: 'Simulation' },
-  DevOps: { ko: '배포·운영', en: 'Deploy & ops' },
-  Planning: { ko: '기획', en: 'Planning' },
-  UIUX: { ko: 'UI/UX 디자인', en: 'UI/UX design' },
-  Lead: { ko: '팀 리드', en: 'Team lead' },
+export const roleMeta: Record<
+  RoleTag,
+  { ko: string; en: string; color: string }
+> = {
+  Frontend: { ko: '프론트엔드', en: 'Front-end', color: '#2563eb' }, // 웹과 같은 파랑
+  Backend: { ko: '백엔드', en: 'Back-end', color: '#0891b2' }, // 백엔드 시안
+  AppDev: { ko: '앱 개발', en: 'App dev', color: '#ec4899' }, // 앱 핑크
+  AIData: { ko: 'AI·데이터', en: 'AI & data', color: '#a855f7' }, // AI 보라
+  EmbeddedDev: {
+    ko: '임베디드 프로그래밍',
+    en: 'Embedded programming',
+    color: '#16a34a',
+  }, // 임베디드 초록
+  Hardware: { ko: '하드웨어 제작', en: 'Hardware build', color: '#b45309' }, // 호박
+  SimulationDev: { ko: '시뮬레이션', en: 'Simulation', color: '#f97316' }, // 주황
+  DevOps: { ko: '배포·운영', en: 'Deploy & ops', color: '#475569' }, // 슬레이트
+  Planning: { ko: '기획', en: 'Planning', color: '#0d9488' }, // 기획 틸
+  UIUX: { ko: 'UI/UX 디자인', en: 'UI/UX design', color: '#e11d48' }, // 디자인 로즈
+  Lead: { ko: '팀 리드', en: 'Team lead', color: '#4f46e5' }, // 인디고
 };
 
 /**
@@ -178,22 +185,22 @@ const projectsMeta: Omit<Project, 'image' | 'gallery' | 'roles'>[] = [
     slug: 'talkstage',
     title: 'Talkstage',
     titleKo: '토크스테이지 | 중요한 발표 한 번을 위한 리허설 코치',
-    categories: ['Web', 'AI', 'Backend'],
+    categories: ['Web', 'AI', 'Backend', 'Design'],
     display: 'desktop',
     date: 'Nov 2026',
     role: '1인 개발',
     description:
-      '녹화 한 번으로 말 빠르기·쉼·시선·자세·제스처·군더더기 말을 분석해, 발표 목적에 맞춰 코칭하는 리허설 웹앱',
+      '녹화 한 번으로 말 빠르기·시선·자세·제스처를 분석해 발표 목적에 맞춰 코칭하는 리허설 웹앱. 서비스 기획과 UX를 고려한 디자인까지 직접',
     descriptionEn:
-      'A rehearsal web app that analyses pace, pauses, eye contact, posture, gestures and filler words from a single recording and coaches you for the purpose of your talk',
+      'A rehearsal web app that analyses pace, eye contact, posture and gestures from one recording and coaches you for the purpose of your talk, with the product and UX design done myself',
     detail:
       '좋은 발표 방법은 목적마다 완전히 다릅니다. 면접에서는 손을 작게 쓰고 면접관 여러 명에게 시선을 나눠야 하지만, IR 피칭이나 시제품 시연에서는 화면과 제품을 직접 가리키고 들어 보이는 게 오히려 강점이 됩니다. Talkstage는 "정면만 보면 좋다" 같은 일괄 기준 대신, 면접·IR 피칭·업무 보고·졸업 발표 등 상황마다 다른 기준으로 리허설을 분석하는 웹앱입니다. 상황·자세·보여 줄 것을 고르고 녹화하면, 브라우저 안에서 MediaPipe로 자세와 얼굴을, AudioWorklet으로 음량·음높이를, Web Speech로 받아쓰기를 분석해 타임라인과 코칭을 보여 줍니다. 프로젝트마다 발표는 보통 한 번이라 같은 발표를 3~4번 연습하며 회차별 점수를 비교하는 구조로 만들었고, 대본이 있으면 AI가 대본을 먼저 읽고 고칠 문장·첫/끝 문장·문장별 전달 단서를 짚어 줍니다(Haiku로 상황을 파악하고 Sonnet이 목적별 기준으로 코칭하는 2단계 하네스). 서비스 기획부터 브랜드·UI 디자인, Next.js·React 19·TypeScript 프론트엔드, Supabase Auth·Postgres(RLS) 백엔드, 크레딧 차감과 토스페이먼츠 결제·정기결제(Vercel Cron)까지 혼자 만들었습니다.',
     detailEn:
       'A good talk looks completely different depending on its purpose. In an interview you keep your hands small and share eye contact across the panel, while in an IR pitch or product demo, pointing at the screen and holding up the product is a strength. Instead of one-size-fits-all rules like "always face the camera", Talkstage analyses each rehearsal against criteria for its situation: interview, IR pitch, status report, capstone presentation and more. You pick the situation, posture and what you will show, then record; in the browser, MediaPipe reads posture and face, an AudioWorklet measures volume and pitch, and Web Speech transcribes, producing a timeline with coaching. Since most projects have one important talk, the app is built around practising the same talk three or four times and comparing scores across rounds, and when you have a script, AI reads it first and points out sentences to fix, opening and closing lines and per-sentence delivery cues (a two-stage harness: Haiku reads the situation, Sonnet coaches against purpose-specific criteria). I built it alone, from service planning, brand and UI design, the Next.js / React 19 / TypeScript front end and the Supabase Auth / Postgres (RLS) back end, to credits and Toss Payments one-off and recurring billing (Vercel Cron).',
     contribution:
-      '서비스 기획·브랜드와 UI 디자인·프론트엔드·백엔드·결제까지 혼자 만들었습니다. 브라우저 안에서 MediaPipe·Web Audio로 비언어 분석을 하고, 발표 목적마다 다른 채점 기준과 AI 대본 코칭을 설계했습니다.',
+      '기획부터 UX를 고려한 디자인, 프론트엔드·백엔드·결제까지 혼자 만들었습니다. 디자인은 처음 쓰는 사람이 막히지 않는 흐름을 기준으로 잡았습니다: 로그인 없이 설정부터 해 보는 마법사, 단계마다 이어지는 뒤로 가기, 빠진 칸으로 데려가는 입력 오류 안내, 폰에서 카메라가 화면을 채우는 녹화 화면, 상황별 고정 색과 원색 스퀴클 카드, 네 조각 말풍선 로고까지 직접 디자인했습니다.',
     contributionEn:
-      'I built everything alone: service planning, brand and UI design, front end, back end and payments. I designed in-browser nonverbal analysis with MediaPipe and Web Audio, purpose-specific scoring and AI script coaching.',
+      'I built it alone, from planning and UX-driven design to front end, back end and payments. I designed around a first-time user never getting stuck: a setup wizard you can try before logging in, back navigation that steps through each stage, input errors that take you to the missing field, a phone recording screen where the camera fills the view, fixed colours per situation with primary-colour squircle cards, and the four-piece speech-bubble logo.',
     stack: [
       'Next.js',
       'React',
@@ -218,17 +225,19 @@ const projectsMeta: Omit<Project, 'image' | 'gallery' | 'roles'>[] = [
     date: 'Nov 2026',
     role: '1인 개발',
     description:
-      '웹 수박게임과 같은 규칙·물리로 돌아가는 엔진을 만들고, 탐색 AI부터 가치망·정책망까지 단계별로 비교하는 게임 AI 프로젝트',
+      '수박게임을 물리까지 똑같이 재현한 엔진에서 탐색·가치망·정책망을 같은 시드·p값으로 비교한 게임 AI 연구. 판 모양 채점으로 MC 2수 대비 평균 +759점(p = 0.005)',
     descriptionEn:
-      'A game-AI project that rebuilds the web Suika game as a headless engine with the same rules and physics, then compares search agents up to value and policy networks',
+      'Game-AI research on a physics-faithful Suika engine, comparing search, value and policy networks on fixed seeds with p-values. Board-shape scoring beat 2-ply MC by +759 points on average (p = 0.005)',
     detail:
-      'Suika(수박) + AlphaGo에서 이름을 따온, 수박게임을 스스로 학습하는 AI입니다. 먼저 웹 수박게임과 같은 규칙과 물리로 돌아가는 헤드리스 엔진을 Node.js·Matter.js로 만들고 원본과 같은지 검증했습니다. 그 위에서 랜덤(중앙값 1,219점), 같은 과일 위에 떨어뜨리는 규칙(1,951점), 후보 50곳을 굴려 보고 고르는 몬테카를로 1수(3,556점)·2수(3,888점)를 베이스라인으로 두고, 판을 보고 앞으로의 점수를 예측하는 가치망(PyTorch)을 붙여 중앙값 3,935점까지 올렸습니다. 최고 기록은 1,016수 10,816점입니다. 실험을 해 보니 7,000점 이상은 수박 두 개를 합쳐 없앤 판뿐이었고, 한 수 단위로 더 세밀하게 채점하는 방식(공식 보정·가치망·모방 정책망)은 모두 같은 벽에 막힌다는 걸 확인했습니다. 30판 비교는 시드 운에 크게 흔들려서 같은 시드 50~100판과 p값으로 비교했고, 학습은 Google Cloud에서 돌렸습니다. 만든 AI는 실제 사이트에서도 플레이하며, 판을 수마다 다시 보는 리플레이 뷰어도 만들었습니다.',
+      '연구 질문은 "물리 기반 퍼즐에서 점수를 올리는 건 더 깊은 탐색인가, 더 좋은 평가 함수인가"였습니다. 먼저 웹 수박게임과 같은 규칙·물리를 Node.js·Matter.js 헤드리스 엔진으로 재현하고 검증했습니다. 실제 사이트 판을 옮겨 4초를 굴려도 0.1px 이내로 같고, 같은 에이전트의 실제 사이트 점수(4,107점)와 엔진 점수(4,022점)도 같은 수준입니다. 베이스라인은 중앙값 기준 랜덤 1,219점 → 같은 과일 위에 떨어뜨리기 1,951점 → 몬테카를로 1수(후보 50곳 롤아웃) 3,556점 → 2수 3,888점으로, 랜덤 대비 약 3.3배인 선행 연구(Poelsma, 2025)의 순서를 재현했습니다. 여기에 PyTorch 가치망(30수 점수 예측, 게임오버 예측 AUC 0.97), 정책망 탐색, 자가학습을 붙였지만 모두 MC 2수와 통계적으로 구분되지 않았습니다(p > 0.15). 원인을 분석하니 한 수의 선택이 30수 뒤 점수에 주는 차이가 ±10점 이내라, 후보를 더 세밀하게 채점해 얻을 몫 자체가 작았습니다. 반대로 7,000점 이상은 311판 중 예외 없이 수박 두 개를 합친 판뿐이었습니다. 그래서 장기 구조를 보는 판 모양 채점 항을 넣었고, 이것이 처음으로 유의미한 개선을 냈습니다: 100판 평균 4,737점·중앙값 4,053점, 같은 시드 MC 2수 대비 63/100판 승·평균 +759점(p = 0.005), 수박을 합친 판 4 → 19판, 최고 기록 15,774점. 평가 방법도 바꿨습니다. 시드 0~29의 30판에서 보였던 우위가 시드를 100개로 늘리자 사라져서, 이후 모든 비교는 같은 시드 50~100판과 p값으로 했습니다. 학습은 Google Cloud에서 돌렸고, 만든 에이전트는 실제 사이트에서도 플레이하며, 판을 수마다 다시 보는 리플레이 뷰어로 결과를 검토했습니다.',
     detailEn:
-      'SuphaGo (Suika + AlphaGo) is an AI that teaches itself the Suika (watermelon) game. I first built a headless engine on Node.js and Matter.js with the same rules and physics as the web game and verified it against the original. On top of it I set baselines: random (median 1,219), a rule that drops onto the same fruit (1,951), and Monte Carlo search that rolls out 50 candidates one move ahead (3,556) and two moves ahead (3,888); adding a PyTorch value network that predicts future score from the board raised the median to 3,935. The best game scored 10,816 over 1,016 moves. The experiments showed that every game above 7,000 points came from merging two watermelons, and that finer per-move scoring (formula tuning, value net, imitation policy net) all hit the same wall. Since 30-game comparisons swing with seed luck, I compared agents on the same 50–100 seeds with p-values, and ran training on Google Cloud. The agents also play the real website, and I built a replay viewer that steps through each game move by move.',
+      "The research question was whether deeper search or a better evaluation function raises scores in a physics-based puzzle. I first rebuilt the web Suika game's rules and physics as a headless Node.js / Matter.js engine and validated it: a board copied from the live site stays within 0.1 px after four seconds of simulation, and the same agent scores at the same level on the live site (4,107) and in the engine (4,022). Baselines by median were random 1,219 → same-fruit drop 1,951 → 1-ply Monte Carlo over 50 candidates 3,556 → 2-ply 3,888, reproducing the ordering of prior work (Poelsma, 2025) at about 3.3× random. A PyTorch value network (30-move score prediction, game-over AUC 0.97), policy-guided search and a round of self-play were all statistically indistinguishable from 2-ply MC (p > 0.15). Analysis showed why: a single move changes the score 30 moves later by under ±10 points, so finer candidate scoring has little to gain, while every game above 7,000 points (all 311 of them) came from merging two watermelons. Adding board-shape terms that capture long-term structure produced the first significant improvement: 100-game mean 4,737 and median 4,053, beating 2-ply MC on the same seeds in 63/100 games by +759 points on average (p = 0.005), watermelon merges up from 4 to 19 games, and a best game of 15,774. I also changed the evaluation protocol after an apparent edge on seeds 0–29 vanished on 100 seeds; all later comparisons use the same 50–100 seeds with p-values. Training ran on Google Cloud, the agents also play the live site, and a move-by-move replay viewer was used to review games.",
+    contribution:
+      '연구 설계부터 엔진 재현·검증, 탐색·신경망 에이전트 구현, 같은 시드·p값 평가 프로토콜, 결과 분석까지 혼자 진행했습니다. 판 모양 채점으로 MC 2수 대비 평균 +759점(p = 0.005)을 얻었습니다.',
+    contributionEn:
+      'I ran the whole study alone: research design, engine reproduction and validation, search and neural agents, a fixed-seed p-value evaluation protocol and the analysis. Board-shape scoring beat 2-ply MC by +759 points on average (p = 0.005).',
     stack: ['Python', 'PyTorch', 'Node.js', 'Matter.js', 'Google Cloud'],
     githubUrl: 'https://github.com/jiwonsudo/supha-go',
-    highlight: '최고 10,816점',
-    highlightEn: 'Best score 10,816',
   },
   {
     slug: 'ripple',
