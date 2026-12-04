@@ -8,6 +8,20 @@ export type ProjectCategory =
   | 'Planning'
   | 'Design';
 
+/** 내가 맡은 역할(필터 '맡은 역할'과 상세의 역할 줄) */
+export type RoleTag =
+  | 'Frontend'
+  | 'Backend'
+  | 'AppDev'
+  | 'AIData'
+  | 'EmbeddedDev'
+  | 'Hardware'
+  | 'SimulationDev'
+  | 'DevOps'
+  | 'Planning'
+  | 'UIUX'
+  | 'Lead';
+
 /** 대표 이미지를 어떤 기기 프레임으로 전시할지 ('default'는 목업 없이 이미지만) */
 export type ProjectDisplay = 'mobile' | 'desktop' | 'default';
 
@@ -30,6 +44,8 @@ export type Project = {
   contextEn?: string;
   /** 담당 역할 (예: '1인 개발', '프론트엔드 리더') */
   role: string;
+  /** 내가 맡은 역할들 (1인 개발이면 한 일 전부) */
+  roles: RoleTag[];
   /** 함께한 팀 규모 (1인 개발이면 생략) */
   teamSize?: number;
   /** 카드용 한 줄 요약 */

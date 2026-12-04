@@ -1,4 +1,4 @@
-import type { CategoryMeta, Project, ProjectCategory } from '../types';
+import type { RoleTag, CategoryMeta, Project, ProjectCategory } from '../types';
 
 /** 카테고리 노출 순서 + 라벨/컬러 */
 export const categoryOrder: ProjectCategory[] = [
@@ -66,6 +66,59 @@ const ROLE_EN: Record<string, string> = {
   'SW 개발(예술전공 협업)': 'SW dev (art-major collab)',
 };
 
+/** 맡은 역할 라벨 — 필터 '맡은 역할'의 세부 목차 순서이기도 하다 */
+export const roleOrder: RoleTag[] = [
+  'Frontend',
+  'Backend',
+  'AppDev',
+  'AIData',
+  'EmbeddedDev',
+  'Hardware',
+  'SimulationDev',
+  'DevOps',
+  'Planning',
+  'UIUX',
+  'Lead',
+];
+
+export const roleMeta: Record<RoleTag, { ko: string; en: string }> = {
+  Frontend: { ko: '프론트엔드', en: 'Front-end' },
+  Backend: { ko: '백엔드', en: 'Back-end' },
+  AppDev: { ko: '앱 개발', en: 'App dev' },
+  AIData: { ko: 'AI·데이터', en: 'AI & data' },
+  EmbeddedDev: { ko: '임베디드 프로그래밍', en: 'Embedded programming' },
+  Hardware: { ko: '하드웨어 제작', en: 'Hardware build' },
+  SimulationDev: { ko: '시뮬레이션', en: 'Simulation' },
+  DevOps: { ko: '배포·운영', en: 'Deploy & ops' },
+  Planning: { ko: '기획', en: 'Planning' },
+  UIUX: { ko: 'UI/UX 디자인', en: 'UI/UX design' },
+  Lead: { ko: '팀 리드', en: 'Team lead' },
+};
+
+/**
+ * 프로젝트별로 내가 맡은 역할 — 스택과 상세 설명을 근거로 묶었다.
+ * 팀 프로젝트는 내 담당만, 1인 개발은 한 일 전부(기획·디자인 포함).
+ */
+const ROLES_BY_SLUG: Record<string, RoleTag[]> = {
+  ripple: ['Planning', 'UIUX', 'Frontend'],
+  askeep: ['Planning', 'Frontend', 'DevOps'],
+  gaptime: ['Planning', 'UIUX', 'Frontend', 'Backend', 'DevOps'],
+  smuon: ['Planning', 'UIUX', 'Frontend', 'Backend', 'AIData', 'DevOps'],
+  finch: ['Planning', 'UIUX', 'Frontend', 'Backend', 'DevOps'],
+  'vpl-engine-sim': ['Planning', 'UIUX', 'Frontend', 'SimulationDev', 'DevOps'],
+  linkareer: ['Frontend'],
+  storyrail: ['Frontend', 'DevOps'],
+  'tlal-drone': ['EmbeddedDev', 'Hardware'],
+  'pokemon-sticker': ['Planning', 'UIUX', 'Frontend', 'DevOps'],
+  ryak: ['Frontend'],
+  jikchon: ['Frontend'],
+  qrazy: ['Lead', 'UIUX', 'Frontend'],
+  maechat: ['Lead', 'AIData'],
+  'charles-law': ['Planning', 'UIUX', 'SimulationDev'],
+  'daegu-finder': ['Planning', 'UIUX', 'AppDev'],
+  'physics-wave': ['Planning', 'UIUX', 'AppDev', 'SimulationDev'],
+};
+
 /** 1인 개발이 아니면 팀(협업) 프로젝트 */
 export function isTeamProject(project: { role: string }): boolean {
   return project.role !== '1인 개발';
@@ -118,7 +171,7 @@ function imagesFor(slug: string): Pick<Project, 'image' | 'gallery'> {
  * 1. src/assets/projects/<slug>/대표/ 에 대표 사진 한 장, 설명/ 에 설명 사진들을 넣는다
  * 2. 아래 배열 맨 앞(최신순)에 메타데이터를 추가 (slug 는 폴더명과 동일하게)
  */
-const projectsMeta: Omit<Project, 'image' | 'gallery'>[] = [
+const projectsMeta: Omit<Project, 'image' | 'gallery' | 'roles'>[] = [
   {
     slug: 'ripple',
     title: 'Ripple',
@@ -601,5 +654,7 @@ export const projectList: Project[] = projectsMeta.map((meta) => ({
     if (ra !== rb) return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb);
     return a < b ? -1 : a > b ? 1 : 0;
   }),
+  // 적어 둔 순서 = 비중 순서(핵심 역할이 앞)
+  roles: ROLES_BY_SLUG[meta.slug] ?? [],
   ...imagesFor(meta.slug),
 }));

@@ -8,11 +8,17 @@ import {
   dateSortKey,
   isTeamProject,
   projectList,
+  roleMeta,
+  roleOrder,
 } from '../data/projects';
 import { useLang } from '../useLang';
-import type { Project, ProjectCategory } from '../types';
+import type { Project, ProjectCategory, RoleTag } from '../types';
 
-type Filter = 'All' | ProjectCategory | 'Team' | 'Solo';
+type RoleFilter = `r:${RoleTag}`;
+type Filter = 'All' | ProjectCategory | 'Team' | 'Solo' | RoleFilter;
+
+const isRole = (f: Filter): f is RoleFilter => f.startsWith('r:');
+const roleOf = (f: RoleFilter) => f.slice(2) as RoleTag;
 type Group = 'all' | 'field' | 'role' | 'mode';
 
 // 큰 목차(묶음) → 세부 목차. 묶음을 고르면 그 아래에 세부 항목이 열린다.
@@ -32,7 +38,7 @@ const GROUPS: {
     key: 'role',
     ko: '맡은 역할',
     en: 'My role',
-    items: ['Planning', 'Design'],
+    items: roleOrder.map((r) => `r:${r}` as RoleFilter),
   },
   { key: 'mode', ko: '진행 방식', en: 'Team / Solo', items: ['Team', 'Solo'] },
 ];
@@ -40,14 +46,16 @@ const GROUPS: {
 const matches = (project: Project, filter: Filter) =>
   filter === 'All'
     ? true
-    : filter === 'Team'
-      ? isTeamProject(project)
-      : filter === 'Solo'
-        ? !isTeamProject(project)
-        : project.categories.includes(filter);
+    : isRole(filter)
+      ? project.roles.includes(roleOf(filter))
+      : filter === 'Team'
+        ? isTeamProject(project)
+        : filter === 'Solo'
+          ? !isTeamProject(project)
+          : project.categories.includes(filter);
 
 const filterColor = (filter: Filter) =>
-  filter === 'All'
+  filter === 'All' || isRole(filter)
     ? '#171717'
     : filter === 'Team'
       ? '#2563eb'
@@ -77,17 +85,19 @@ export default function ProjectsPage() {
   const tabLabel = (key: Filter) =>
     key === 'All'
       ? t('filter.all')
-      : key === 'Team'
-        ? lang === 'en'
-          ? 'Team project'
-          : '팀 프로젝트'
-        : key === 'Solo'
+      : isRole(key)
+        ? roleMeta[roleOf(key)][lang]
+        : key === 'Team'
           ? lang === 'en'
-            ? 'Solo project'
-            : '개인 프로젝트'
-          : lang === 'en'
-            ? categoryMeta[key].label
-            : categoryMeta[key].labelKo;
+            ? 'Team project'
+            : '팀 프로젝트'
+          : key === 'Solo'
+            ? lang === 'en'
+              ? 'Solo project'
+              : '개인 프로젝트'
+            : lang === 'en'
+              ? categoryMeta[key].label
+              : categoryMeta[key].labelKo;
 
   const openGroup = GROUPS.find((g) => g.key === group);
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { categoryMeta, roleLabel } from '../data/projects';
+import { categoryMeta, roleLabel, roleMeta } from '../data/projects';
 import { useLang } from '../useLang';
 import type { Project } from '../types';
 import TeamBadge from './TeamBadge';
@@ -185,6 +185,22 @@ export default function ProjectModal({
                 {roleLabel(project.role, lang)}
               </p>
             </div>
+
+            {project.roles.length > 0 ? (
+              <p className="flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="mr-1 font-bold text-neutral-900">
+                  {lang === 'en' ? 'My role' : '맡은 역할'}
+                </span>
+                {project.roles.map((r) => (
+                  <span
+                    className="rounded-full border border-neutral-300 px-2 py-0.5 font-semibold text-neutral-700"
+                    key={r}
+                  >
+                    {roleMeta[r][lang]}
+                  </span>
+                ))}
+              </p>
+            ) : null}
 
             {project.contribution ? (
               <div>
