@@ -5,14 +5,55 @@ import ProjectModal from '../components/ProjectModal';
 import Reveal from '../components/Reveal';
 import {
   categoryMeta,
-  categoryOrder,
   dateSortKey,
+  isTeamProject,
   projectList,
 } from '../data/projects';
 import { useLang } from '../useLang';
 import type { Project, ProjectCategory } from '../types';
 
-type Filter = 'All' | ProjectCategory;
+type Filter = 'All' | ProjectCategory | 'Team' | 'Solo';
+type Group = 'all' | 'field' | 'role' | 'mode';
+
+// 큰 목차(묶음) → 세부 목차. 묶음을 고르면 그 아래에 세부 항목이 열린다.
+const GROUPS: {
+  key: Exclude<Group, 'all'>;
+  ko: string;
+  en: string;
+  items: Filter[];
+}[] = [
+  {
+    key: 'field',
+    ko: '분야',
+    en: 'Field',
+    items: ['Web', 'Backend', 'App', 'AI', 'Embedded', 'Simulation'],
+  },
+  {
+    key: 'role',
+    ko: '맡은 역할',
+    en: 'My role',
+    items: ['Planning', 'Design'],
+  },
+  { key: 'mode', ko: '진행 방식', en: 'Team / Solo', items: ['Team', 'Solo'] },
+];
+
+const matches = (project: Project, filter: Filter) =>
+  filter === 'All'
+    ? true
+    : filter === 'Team'
+      ? isTeamProject(project)
+      : filter === 'Solo'
+        ? !isTeamProject(project)
+        : project.categories.includes(filter);
+
+const filterColor = (filter: Filter) =>
+  filter === 'All'
+    ? '#171717'
+    : filter === 'Team'
+      ? '#2563eb'
+      : filter === 'Solo'
+        ? '#525252'
+        : categoryMeta[filter].color;
 type SortOrder = 'newest' | 'oldest';
 
 const BATCH = 6; // 한 번에 노출/추가할 카드 수
@@ -20,34 +61,48 @@ const BATCH = 6; // 한 번에 노출/추가할 카드 수
 export default function ProjectsPage() {
   const { t, lang } = useLang();
   const [filter, setFilter] = useState<Filter>('All');
+  const [group, setGroup] = useState<Group>('all');
   const [sortOrder, setSortOrder] = useState<SortOrder>('newest');
   const [selected, setSelected] = useState<Project | null>(null);
   const [visible, setVisible] = useState(BATCH);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
-  const tabs = useMemo<{ key: Filter; count: number }[]>(
-    () => [
-      { key: 'All', count: projectList.length },
-      ...categoryOrder.map((category) => ({
-        key: category,
-        count: projectList.filter((p) => p.categories.includes(category))
-          .length,
-      })),
-    ],
-    [],
-  );
+  const counts = useMemo(() => {
+    const all: Filter[] = ['All', ...GROUPS.flatMap((g) => g.items)];
+    return Object.fromEntries(
+      all.map((f) => [f, projectList.filter((p) => matches(p, f)).length]),
+    ) as Record<Filter, number>;
+  }, []);
 
   const tabLabel = (key: Filter) =>
     key === 'All'
       ? t('filter.all')
-      : lang === 'en'
-        ? categoryMeta[key].label
-        : categoryMeta[key].labelKo;
+      : key === 'Team'
+        ? lang === 'en'
+          ? 'Team project'
+          : '팀 프로젝트'
+        : key === 'Solo'
+          ? lang === 'en'
+            ? 'Solo project'
+            : '개인 프로젝트'
+          : lang === 'en'
+            ? categoryMeta[key].label
+            : categoryMeta[key].labelKo;
 
-  const filtered =
-    filter === 'All'
-      ? projectList
-      : projectList.filter((project) => project.categories.includes(filter));
+  const openGroup = GROUPS.find((g) => g.key === group);
+
+  const pickGroup = (next: Group) => {
+    // 같은 묶음을 다시 누르면 닫고 전체로
+    if (next === 'all' || next === group) {
+      setGroup('all');
+      setFilter('All');
+      return;
+    }
+    setGroup(next);
+    setFilter('All');
+  };
+
+  const filtered = projectList.filter((project) => matches(project, filter));
 
   // featured는 항상 맨 위 고정(그 안에서는 data/projects.ts 배열 순서 그대로),
   // 그 외엔 선택한 순서(date)대로 정렬
@@ -104,40 +159,100 @@ export default function ProjectsPage() {
         </Reveal>
 
         {/* 카테고리 필터 + 정렬 */}
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2">
-            {tabs.map((tab) => {
-              const active = filter === tab.key;
-              const accent =
-                tab.key === 'All' ? '#171717' : categoryMeta[tab.key].color;
-
-              return (
-                <button
-                  className="inline-flex h-9 items-center rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
-                  key={tab.key}
-                  onClick={() => setFilter(tab.key)}
-                  style={
-                    active
-                      ? {
-                          backgroundColor: accent,
-                          borderColor: accent,
-                          color: '#fff',
-                        }
-                      : { borderColor: '#e5e5e5', color: '#525252' }
-                  }
-                  type="button"
-                >
-                  {tabLabel(tab.key)}
-                  <span
-                    className={
-                      active ? 'ml-1.5 opacity-70' : 'ml-1.5 opacity-50'
-                    }
+        <div className="mt-12 flex flex-wrap items-start justify-between gap-4">
+          <div className="flex w-full min-w-0 flex-col gap-3 md:w-auto md:flex-1">
+            {/* 큰 목차: 전체 · 분야 · 맡은 역할 · 진행 방식 */}
+            <div className="flex flex-wrap gap-2" role="group">
+              <button
+                aria-pressed={group === 'all'}
+                className={`inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 ${
+                  group === 'all'
+                    ? 'border-neutral-900 bg-neutral-900 text-white'
+                    : 'border-neutral-200 text-neutral-600 hover:border-neutral-400'
+                }`}
+                onClick={() => pickGroup('all')}
+                type="button"
+              >
+                {t('filter.all')}
+                <span className="opacity-60">{counts.All}</span>
+              </button>
+              {GROUPS.map((g) => {
+                const open = group === g.key;
+                const picked =
+                  open && filter !== 'All' ? tabLabel(filter) : null;
+                return (
+                  <button
+                    aria-expanded={open}
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 ${
+                      open
+                        ? 'border-neutral-900 bg-neutral-900 text-white'
+                        : 'border-neutral-200 text-neutral-600 hover:border-neutral-400'
+                    }`}
+                    key={g.key}
+                    onClick={() => pickGroup(g.key)}
+                    type="button"
                   >
-                    {tab.count}
-                  </span>
-                </button>
-              );
-            })}
+                    {lang === 'en' ? g.en : g.ko}
+                    {picked ? (
+                      <span className="opacity-70">· {picked}</span>
+                    ) : null}
+                    <svg
+                      aria-hidden
+                      className={`h-3 w-3 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2.5}
+                      viewBox="0 0 12 12"
+                    >
+                      <path d="M3 4.5 6 7.5 9 4.5" />
+                    </svg>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* 세부 목차 — 고른 묶음의 항목만. 다시 누르면 선택 해제 */}
+            {openGroup ? (
+              <div
+                className="sub-in flex flex-wrap gap-2 rounded-2xl border border-neutral-200 bg-neutral-50 p-2"
+                key={openGroup.key}
+                role="group"
+              >
+                {openGroup.items.map((item) => {
+                  const active = filter === item;
+                  const c = filterColor(item);
+                  return (
+                    <button
+                      aria-pressed={active}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                      key={item}
+                      onClick={() => setFilter(active ? 'All' : item)}
+                      style={
+                        active
+                          ? {
+                              backgroundColor: c,
+                              borderColor: c,
+                              color: '#fff',
+                            }
+                          : {
+                              backgroundColor: '#fff',
+                              borderColor: '#e5e5e5',
+                              color: '#525252',
+                            }
+                      }
+                      type="button"
+                    >
+                      {tabLabel(item)}
+                      <span className={active ? 'opacity-70' : 'opacity-50'}>
+                        {counts[item]}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
           </div>
 
           <div className="flex gap-0.5 rounded-full border-[1.5px] border-neutral-200 bg-white p-0.5">

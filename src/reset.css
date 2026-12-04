@@ -143,3 +143,19 @@ body {
     display: none;
   }
 }
+
+/* 프로젝트 세부 목차가 열릴 때 살짝 내려오며 나타남 */
+.sub-in {
+  animation: sub-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes sub-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sub-in {
+    animation: none;
+  }
+}
