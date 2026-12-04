@@ -1,6 +1,7 @@
 import googleAdsSearch from '../assets/certs/google-ads-search.webp';
 import mutsa from '../assets/certs/mutsa.webp';
 import sopt from '../assets/certs/sopt.webp';
+import sqld from '../assets/certs/sqld.webp';
 import toeic from '../assets/certs/toeic.webp';
 
 export type Cert = { src: string; name: string };
@@ -11,4 +12,5 @@ export const certs: Cert[] = [
   { src: sopt, name: "Let's SOPT 38기 수료증" },
   { src: googleAdsSearch, name: 'Google Ads Search Certification (2026)' },
   { src: toeic, name: 'TOEIC 905 성적 확인 (2023.02.05)' },
+  { src: sqld, name: 'SQLD 국가공인 SQL 개발자 자격증 (2026.12.04)' },
 ];

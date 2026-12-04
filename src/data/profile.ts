@@ -100,6 +100,13 @@ export const credentials: Credential[] = [
   {
     kind: '자격증',
     kindEn: 'Certificate',
+    name: 'SQLD (SQL 개발자)',
+    detail: '2026',
+    cert: certs.find((c) => c.name.includes('SQLD')),
+  },
+  {
+    kind: '자격증',
+    kindEn: 'Certificate',
     name: 'Google Ads Search',
     detail: '2026',
     cert: certs.find((c) => c.name.includes('Google Ads')),
