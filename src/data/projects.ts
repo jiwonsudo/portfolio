@@ -100,6 +100,8 @@ export const roleMeta: Record<RoleTag, { ko: string; en: string }> = {
  * 팀 프로젝트는 내 담당만, 1인 개발은 한 일 전부(기획·디자인 포함).
  */
 const ROLES_BY_SLUG: Record<string, RoleTag[]> = {
+  talkstage: ['Planning', 'UIUX', 'Frontend', 'Backend', 'AIData', 'DevOps'],
+  'supha-go': ['Planning', 'AIData', 'SimulationDev', 'Frontend'],
   ripple: ['Planning', 'UIUX', 'Frontend'],
   askeep: ['Planning', 'Frontend', 'DevOps'],
   gaptime: ['Planning', 'UIUX', 'Frontend', 'Backend', 'DevOps'],
@@ -172,6 +174,62 @@ function imagesFor(slug: string): Pick<Project, 'image' | 'gallery'> {
  * 2. 아래 배열 맨 앞(최신순)에 메타데이터를 추가 (slug 는 폴더명과 동일하게)
  */
 const projectsMeta: Omit<Project, 'image' | 'gallery' | 'roles'>[] = [
+  {
+    slug: 'talkstage',
+    title: 'Talkstage',
+    titleKo: '토크스테이지 | 중요한 발표 한 번을 위한 리허설 코치',
+    categories: ['Web', 'AI', 'Backend'],
+    display: 'desktop',
+    date: 'Nov 2026',
+    role: '1인 개발',
+    description:
+      '녹화 한 번으로 말 빠르기·쉼·시선·자세·제스처·군더더기 말을 분석해, 발표 목적에 맞춰 코칭하는 리허설 웹앱',
+    descriptionEn:
+      'A rehearsal web app that analyses pace, pauses, eye contact, posture, gestures and filler words from a single recording and coaches you for the purpose of your talk',
+    detail:
+      '좋은 발표 방법은 목적마다 완전히 다릅니다. 면접에서는 손을 작게 쓰고 면접관 여러 명에게 시선을 나눠야 하지만, IR 피칭이나 시제품 시연에서는 화면과 제품을 직접 가리키고 들어 보이는 게 오히려 강점이 됩니다. Talkstage는 "정면만 보면 좋다" 같은 일괄 기준 대신, 면접·IR 피칭·업무 보고·졸업 발표 등 상황마다 다른 기준으로 리허설을 분석하는 웹앱입니다. 상황·자세·보여 줄 것을 고르고 녹화하면, 브라우저 안에서 MediaPipe로 자세와 얼굴을, AudioWorklet으로 음량·음높이를, Web Speech로 받아쓰기를 분석해 타임라인과 코칭을 보여 줍니다. 프로젝트마다 발표는 보통 한 번이라 같은 발표를 3~4번 연습하며 회차별 점수를 비교하는 구조로 만들었고, 대본이 있으면 AI가 대본을 먼저 읽고 고칠 문장·첫/끝 문장·문장별 전달 단서를 짚어 줍니다(Haiku로 상황을 파악하고 Sonnet이 목적별 기준으로 코칭하는 2단계 하네스). 서비스 기획부터 브랜드·UI 디자인, Next.js·React 19·TypeScript 프론트엔드, Supabase Auth·Postgres(RLS) 백엔드, 크레딧 차감과 토스페이먼츠 결제·정기결제(Vercel Cron)까지 혼자 만들었습니다.',
+    detailEn:
+      'A good talk looks completely different depending on its purpose. In an interview you keep your hands small and share eye contact across the panel, while in an IR pitch or product demo, pointing at the screen and holding up the product is a strength. Instead of one-size-fits-all rules like "always face the camera", Talkstage analyses each rehearsal against criteria for its situation: interview, IR pitch, status report, capstone presentation and more. You pick the situation, posture and what you will show, then record; in the browser, MediaPipe reads posture and face, an AudioWorklet measures volume and pitch, and Web Speech transcribes, producing a timeline with coaching. Since most projects have one important talk, the app is built around practising the same talk three or four times and comparing scores across rounds, and when you have a script, AI reads it first and points out sentences to fix, opening and closing lines and per-sentence delivery cues (a two-stage harness: Haiku reads the situation, Sonnet coaches against purpose-specific criteria). I built it alone, from service planning, brand and UI design, the Next.js / React 19 / TypeScript front end and the Supabase Auth / Postgres (RLS) back end, to credits and Toss Payments one-off and recurring billing (Vercel Cron).',
+    contribution:
+      '서비스 기획·브랜드와 UI 디자인·프론트엔드·백엔드·결제까지 혼자 만들었습니다. 브라우저 안에서 MediaPipe·Web Audio로 비언어 분석을 하고, 발표 목적마다 다른 채점 기준과 AI 대본 코칭을 설계했습니다.',
+    contributionEn:
+      'I built everything alone: service planning, brand and UI design, front end, back end and payments. I designed in-browser nonverbal analysis with MediaPipe and Web Audio, purpose-specific scoring and AI script coaching.',
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Supabase',
+      'MediaPipe',
+      'Web Audio API',
+      'Claude API',
+      'Toss Payments',
+      'Vercel',
+    ],
+    demoUrl: 'https://talkstage-three.vercel.app',
+    demoLabel: 'Site',
+    githubUrl: 'https://github.com/jiwonsudo/talkstage',
+  },
+  {
+    slug: 'supha-go',
+    title: 'SuphaGo',
+    titleKo: '수파고 | 수박게임을 스스로 학습하는 AI',
+    categories: ['AI', 'Simulation'],
+    display: 'desktop',
+    date: 'Nov 2026',
+    role: '1인 개발',
+    description:
+      '웹 수박게임과 같은 규칙·물리로 돌아가는 엔진을 만들고, 탐색 AI부터 가치망·정책망까지 단계별로 비교하는 게임 AI 프로젝트',
+    descriptionEn:
+      'A game-AI project that rebuilds the web Suika game as a headless engine with the same rules and physics, then compares search agents up to value and policy networks',
+    detail:
+      'Suika(수박) + AlphaGo에서 이름을 따온, 수박게임을 스스로 학습하는 AI입니다. 먼저 웹 수박게임과 같은 규칙과 물리로 돌아가는 헤드리스 엔진을 Node.js·Matter.js로 만들고 원본과 같은지 검증했습니다. 그 위에서 랜덤(중앙값 1,219점), 같은 과일 위에 떨어뜨리는 규칙(1,951점), 후보 50곳을 굴려 보고 고르는 몬테카를로 1수(3,556점)·2수(3,888점)를 베이스라인으로 두고, 판을 보고 앞으로의 점수를 예측하는 가치망(PyTorch)을 붙여 중앙값 3,935점까지 올렸습니다. 최고 기록은 1,016수 10,816점입니다. 실험을 해 보니 7,000점 이상은 수박 두 개를 합쳐 없앤 판뿐이었고, 한 수 단위로 더 세밀하게 채점하는 방식(공식 보정·가치망·모방 정책망)은 모두 같은 벽에 막힌다는 걸 확인했습니다. 30판 비교는 시드 운에 크게 흔들려서 같은 시드 50~100판과 p값으로 비교했고, 학습은 Google Cloud에서 돌렸습니다. 만든 AI는 실제 사이트에서도 플레이하며, 판을 수마다 다시 보는 리플레이 뷰어도 만들었습니다.',
+    detailEn:
+      'SuphaGo (Suika + AlphaGo) is an AI that teaches itself the Suika (watermelon) game. I first built a headless engine on Node.js and Matter.js with the same rules and physics as the web game and verified it against the original. On top of it I set baselines: random (median 1,219), a rule that drops onto the same fruit (1,951), and Monte Carlo search that rolls out 50 candidates one move ahead (3,556) and two moves ahead (3,888); adding a PyTorch value network that predicts future score from the board raised the median to 3,935. The best game scored 10,816 over 1,016 moves. The experiments showed that every game above 7,000 points came from merging two watermelons, and that finer per-move scoring (formula tuning, value net, imitation policy net) all hit the same wall. Since 30-game comparisons swing with seed luck, I compared agents on the same 50–100 seeds with p-values, and ran training on Google Cloud. The agents also play the real website, and I built a replay viewer that steps through each game move by move.',
+    stack: ['Python', 'PyTorch', 'Node.js', 'Matter.js', 'Google Cloud'],
+    githubUrl: 'https://github.com/jiwonsudo/supha-go',
+    highlight: '최고 10,816점',
+    highlightEn: 'Best score 10,816',
+  },
   {
     slug: 'ripple',
     title: 'Ripple',
