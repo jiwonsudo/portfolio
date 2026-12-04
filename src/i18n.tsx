@@ -138,13 +138,17 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   );
 
   const t = useCallback((key: StringKey) => STRINGS[lang][key], [lang]);
+  const tOther = useCallback(
+    (key: StringKey) => STRINGS[lang === 'ko' ? 'en' : 'ko'][key],
+    [lang],
+  );
   const team = useCallback(
     (size: number) => (lang === 'ko' ? `${size}인 팀` : `Team of ${size}`),
     [lang],
   );
 
   return (
-    <LangContext.Provider value={{ lang, setLang, toggle, t, team }}>
+    <LangContext.Provider value={{ lang, setLang, toggle, t, tOther, team }}>
       {children}
     </LangContext.Provider>
   );

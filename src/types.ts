@@ -26,6 +26,8 @@ export type Project = {
   date: string;
   /** 소속 · 대회 등 맥락 (예: 'SMU', 'LikeLion UNIV 11기') */
   context?: string;
+  /** context 영문 (없으면 context 그대로) */
+  contextEn?: string;
   /** 담당 역할 (예: '1인 개발', '프론트엔드 리더') */
   role: string;
   /** 함께한 팀 규모 (1인 개발이면 생략) */

@@ -121,6 +121,7 @@ export const credentials: Credential[] = [
     kind: '교육 이수',
     kindEn: 'Training',
     name: '드론(무인멀티콥터) 4종',
+    nameEn: 'Drone (Unmanned Multicopter) Class 4',
     date: '2026.01',
     cert: certs.find((c) => c.name.includes('무인멀티콥터')),
   },

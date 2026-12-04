@@ -447,6 +447,7 @@ const projectsMeta: Omit<Project, 'image' | 'gallery'>[] = [
     display: 'mobile',
     date: 'Aug 2023',
     context: 'LikeLion UNIV 11기',
+    contextEn: 'LikeLion UNIV 11th',
     role: '프론트엔드',
     teamSize: 6,
     description:
@@ -472,6 +473,7 @@ const projectsMeta: Omit<Project, 'image' | 'gallery'>[] = [
     display: 'mobile',
     date: 'Jul 2023',
     context: 'LikeLion UNIV 11기',
+    contextEn: 'LikeLion UNIV 11th',
     role: '프론트엔드 리더',
     teamSize: 9,
     description: 'QR 주문과 주문·매출 관리를 아우르는 키오스크형 영업 플랫폼',

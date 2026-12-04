@@ -69,7 +69,7 @@ export default function ProjectModal({
 
   const meta = [
     project.date,
-    project.context,
+    lang === 'en' ? (project.contextEn ?? project.context) : project.context,
     project.teamSize ? team(project.teamSize) : null,
   ]
     .filter(Boolean)

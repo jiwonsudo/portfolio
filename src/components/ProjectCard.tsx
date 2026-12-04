@@ -18,7 +18,7 @@ export default function ProjectCard({
   const titleSub = lang === 'en' ? project.titleKo : project.title;
   const meta = [
     project.date,
-    project.context,
+    lang === 'en' ? (project.contextEn ?? project.context) : project.context,
     project.teamSize ? team(project.teamSize) : null,
   ]
     .filter(Boolean)

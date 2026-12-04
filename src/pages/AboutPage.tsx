@@ -17,6 +17,7 @@ import {
 import { techCategoryOrder, techMeta } from '../data/techMeta';
 import { useLang } from '../useLang';
 import ProfileAvatar from '../components/ProfileAvatar';
+import StableText from '../components/StableText';
 
 // Footer·Home과 동일한 순서로 통일
 const socials = [
@@ -73,7 +74,10 @@ export default function AboutPage() {
               </span>
             </h1>
             <p className="fade-up fade-up-2 mt-4 max-w-2xl text-base leading-relaxed text-neutral-600 md:text-lg break-keep">
-              {lang === 'en' ? profile.introEn : profile.intro}
+              <StableText
+                current={lang === 'en' ? profile.introEn : profile.intro}
+                other={lang === 'en' ? profile.intro : profile.introEn}
+              />
             </p>
           </div>
         </div>

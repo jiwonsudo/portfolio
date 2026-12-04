@@ -7,6 +7,7 @@ import Highlights from '../components/Highlights';
 import ProjectCard from '../components/ProjectCard';
 import ProjectModal from '../components/ProjectModal';
 import Reveal from '../components/Reveal';
+import StableText from '../components/StableText';
 import {
   categoryMeta,
   dateSortKey,
@@ -123,11 +124,15 @@ const rest = [
 ].slice(0, 3);
 
 export default function HomePage() {
-  const { lang, t, team } = useLang();
+  const { lang, t, tOther, team } = useLang();
   const [selected, setSelected] = useState<Project | null>(null);
 
   const heroMeta = hero
-    ? [hero.date, hero.context, hero.teamSize ? team(hero.teamSize) : null]
+    ? [
+        hero.date,
+        lang === 'en' ? (hero.contextEn ?? hero.context) : hero.context,
+        hero.teamSize ? team(hero.teamSize) : null,
+      ]
         .filter(Boolean)
         .join(' · ')
     : '';
@@ -168,19 +173,30 @@ export default function HomePage() {
           <p className="mb-5 text-sm font-bold text-neutral-500">
             {t('home.role')}
           </p>
-          <h1
-            className={
-              lang === 'en'
-                ? 'text-[clamp(1.75rem,6vw,4.6rem)] leading-tight font-extrabold tracking-tight text-neutral-900 break-keep'
-                : 'text-[clamp(2.2rem,7vw,5rem)] leading-tight font-extrabold tracking-tight text-neutral-900 break-keep'
-            }
-          >
-            {t('home.headline1')}
-            <br />
-            {t('home.headline2')}
+          {/* 한/영 제목은 글자 크기가 달라 높이가 다르므로, 두 언어를 겹쳐 두고 높은 쪽에 맞춘다 */}
+          <h1 className="grid leading-tight font-extrabold tracking-tight text-neutral-900 break-keep">
+            {(['ko', 'en'] as const).map((l) => {
+              const visible = l === lang;
+              const text = visible ? t : tOther;
+              return (
+                <span
+                  aria-hidden={!visible}
+                  className={`col-start-1 row-start-1 ${
+                    l === 'en'
+                      ? 'text-[clamp(1.75rem,6vw,4.6rem)]'
+                      : 'text-[clamp(2.2rem,7vw,5rem)]'
+                  } ${visible ? '' : 'invisible select-none'}`}
+                  key={l}
+                >
+                  {text('home.headline1')}
+                  <br />
+                  {text('home.headline2')}
+                </span>
+              );
+            })}
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-neutral-600 md:text-lg break-keep whitespace-pre-line">
-            {t('home.sub')}
+            <StableText current={t('home.sub')} other={tOther('home.sub')} />
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-shadow-none">
