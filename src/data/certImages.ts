@@ -1,3 +1,4 @@
+import drone4 from '../assets/certs/drone-4.webp';
 import googleAdsSearch from '../assets/certs/google-ads-search.webp';
 import mutsa from '../assets/certs/mutsa.webp';
 import sopt from '../assets/certs/sopt.webp';
@@ -13,4 +14,8 @@ export const certs: Cert[] = [
   { src: googleAdsSearch, name: 'Google Ads Search Certification (2026)' },
   { src: toeic, name: 'TOEIC 905 성적 확인 (2023.02.05)' },
   { src: sqld, name: 'SQLD 국가공인 SQL 개발자 자격증 (2026.12.04)' },
+  {
+    src: drone4,
+    name: '무인동력비행장치 4종(무인멀티콥터) 교육이수증명서 (2026.01.27)',
+  },
 ];

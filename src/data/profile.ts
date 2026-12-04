@@ -80,6 +80,8 @@ export type Credential = {
   name: string;
   /** 점수·등급 등 */
   detail?: string;
+  /** 응시·취득·이수 시점 (YYYY.MM) */
+  date?: string;
   /** 증명서 이미지 (있으면 칩 클릭 시 확대 모달) */
   cert?: Cert;
 };
@@ -95,21 +97,29 @@ export const credentials: Credential[] = [
     kindEn: 'Language',
     name: 'TOEIC',
     detail: '905',
+    date: '2023.02',
     cert: certs.find((c) => c.name.includes('TOEIC')),
   },
   {
     kind: '자격증',
     kindEn: 'Certificate',
     name: 'SQLD (SQL 개발자)',
-    detail: '2026',
+    date: '2026.12',
     cert: certs.find((c) => c.name.includes('SQLD')),
   },
   {
     kind: '자격증',
     kindEn: 'Certificate',
     name: 'Google Ads Search',
-    detail: '2026',
+    date: '2026.11',
     cert: certs.find((c) => c.name.includes('Google Ads')),
+  },
+  {
+    kind: '교육 이수',
+    kindEn: 'Training',
+    name: '드론(무인멀티콥터) 4종',
+    date: '2026.01',
+    cert: certs.find((c) => c.name.includes('무인멀티콥터')),
   },
   // { kind: '어학', kindEn: 'Language', name: 'OPIc', detail: 'IM' },
   // {

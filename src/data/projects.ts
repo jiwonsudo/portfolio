@@ -55,7 +55,8 @@ export function dateSortKey(date: string): number {
 /** 역할(role) 한→영 매핑. 없는 값은 원문 그대로 노출. */
 const ROLE_EN: Record<string, string> = {
   '1인 개발': 'Solo project',
-  '기획·UI/UX 디자이너·목업 프론트': 'Planner, UI/UX designer & mock-up front-end',
+  '기획·UI/UX 디자이너·목업 프론트':
+    'Planner, UI/UX designer & mock-up front-end',
   프론트엔드: 'Front-end',
   '서비스 기획·프론트엔드': 'Service planning & front-end',
   '프론트엔드 리더': 'Front-end lead',

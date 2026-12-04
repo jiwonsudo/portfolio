@@ -27,6 +27,8 @@ const socials = [
 
 export default function AboutPage() {
   const { lang, t } = useLang();
+  const languages = credentials.filter((c) => c.kindEn === 'Language');
+  const licenses = credentials.filter((c) => c.kindEn !== 'Language');
   const [openCert, setOpenCert] = useState<Cert | null>(null);
 
   // Tech & Tools는 프로젝트에서 실제 쓰인 스택을 자동으로 모은다 (추가 시 자동 반영).
@@ -146,53 +148,109 @@ export default function AboutPage() {
         ) : null}
 
         {/* 어학 · 자격증 */}
-        {credentials.length > 0 ? (
+        {/* 어학 — 점수가 핵심이라 크게 */}
+        {languages.length > 0 ? (
           <div className="panel fade-up fade-up-3 mt-5">
             <div className="mb-5 flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-[#e11d48]" />
               <p className="text-sm font-bold text-[#be123c]">
-                {t('about.certifications')}
+                {t('about.languages')}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              {languages.map((c) => {
+                const body = (
+                  <>
+                    <span className="text-4xl leading-none font-extrabold tracking-tight text-[#be123c] tabular-nums">
+                      {c.detail}
+                    </span>
+                    <span className="text-left">
+                      <span className="block text-base font-extrabold text-neutral-900">
+                        {c.name}
+                      </span>
+                      <span className="block text-xs text-neutral-500 tabular-nums">
+                        {c.date} {lang === 'en' ? 'taken' : '응시'}
+                        {c.cert ? (
+                          <span className="ml-2 font-medium">
+                            {t('about.scoreConfirm')} ↗
+                          </span>
+                        ) : null}
+                      </span>
+                    </span>
+                  </>
+                );
+                const cls =
+                  'inline-flex items-center gap-4 rounded-xl border border-neutral-200 bg-white px-5 py-4';
+                return c.cert ? (
+                  <button
+                    className={`${cls} cursor-pointer transition-colors hover:bg-neutral-100`}
+                    key={c.name}
+                    onClick={() => setOpenCert(c.cert!)}
+                    type="button"
+                  >
+                    {body}
+                  </button>
+                ) : (
+                  <span className={cls} key={c.name}>
+                    {body}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
+
+        {/* 자격증 — 이름 + 취득(이수) 시점 */}
+        {licenses.length > 0 ? (
+          <div className="panel fade-up fade-up-3 mt-5">
+            <div className="mb-5 flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#0d9488]" />
+              <p className="text-sm font-bold text-[#0f766e]">
+                {t('about.licenses')}
               </p>
             </div>
             <div className="flex flex-wrap gap-2.5">
-              {credentials.map((c) => {
-                const chipClass =
-                  'inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2.5';
-                const content = (
+              {licenses.map((c) => {
+                const training = c.kindEn === 'Training';
+                const when = training
+                  ? lang === 'en'
+                    ? 'completed'
+                    : '이수'
+                  : lang === 'en'
+                    ? 'earned'
+                    : '취득';
+                const body = (
                   <>
-                    <span className="text-[10px] font-bold text-[#be123c]">
-                      {lang === 'en' ? c.kindEn : c.kind}
-                    </span>
                     <span className="text-sm font-extrabold text-neutral-900">
                       {c.name}
                     </span>
-                    {c.detail ? (
-                      <span className="text-sm font-bold text-neutral-500">
-                        {c.detail}
+                    <span className="text-xs text-neutral-500 tabular-nums">
+                      {c.date} {when}
+                    </span>
+                    {c.cert ? (
+                      <span className="text-[10px] font-medium text-neutral-500">
+                        {training
+                          ? t('about.completionConfirm')
+                          : t('about.licenseConfirm')}{' '}
+                        ↗
                       </span>
                     ) : null}
                   </>
                 );
-                const key = `${c.name}-${c.detail ?? ''}`;
-
+                const cls =
+                  'inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2.5';
                 return c.cert ? (
                   <button
-                    className={`${chipClass} cursor-pointer transition-colors hover:bg-neutral-100`}
-                    key={key}
+                    className={`${cls} cursor-pointer transition-colors hover:bg-neutral-100`}
+                    key={c.name}
                     onClick={() => setOpenCert(c.cert!)}
                     type="button"
                   >
-                    {content}
-                    <span className="text-[10px] font-medium text-neutral-500">
-                      {c.kindEn === 'Language'
-                        ? t('about.scoreConfirm')
-                        : t('about.licenseConfirm')}{' '}
-                      ↗
-                    </span>
+                    {body}
                   </button>
                 ) : (
-                  <span className={chipClass} key={key}>
-                    {content}
+                  <span className={cls} key={c.name}>
+                    {body}
                   </span>
                 );
               })}
