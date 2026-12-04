@@ -66,6 +66,11 @@ const ROLE_EN: Record<string, string> = {
   'SW 개발(예술전공 협업)': 'SW dev (art-major collab)',
 };
 
+/** 1인 개발이 아니면 팀(협업) 프로젝트 */
+export function isTeamProject(project: { role: string }): boolean {
+  return project.role !== '1인 개발';
+}
+
 export function roleLabel(role: string, lang: 'ko' | 'en'): string {
   return lang === 'en' ? (ROLE_EN[role] ?? role) : role;
 }

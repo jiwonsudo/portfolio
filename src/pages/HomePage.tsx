@@ -17,6 +17,7 @@ import {
 import { profile } from '../data/profile';
 import { useLang } from '../useLang';
 import type { Project } from '../types';
+import TeamBadge from '../components/TeamBadge';
 
 // 굵은 파이프라인 — 정점(좌) → 중앙 교차 → 저점(우)으로 흐르는 S 웨이브.
 // 가운데 교차점에서 앞뒤 컨트롤 포인트를 collinear로 맞춰 각 없이 이어진다.
@@ -300,6 +301,7 @@ export default function HomePage() {
 
               <div className="text-left">
                 <div className="flex flex-wrap items-center gap-2">
+                  <TeamBadge project={hero} />
                   {hero.categories.map((cat) => {
                     const c = categoryMeta[cat].color;
                     return (

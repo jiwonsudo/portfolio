@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { categoryMeta, roleLabel } from '../data/projects';
 import { useLang } from '../useLang';
 import type { Project } from '../types';
+import TeamBadge from './TeamBadge';
 
 export default function ProjectModal({
   project,
@@ -149,6 +150,7 @@ export default function ProjectModal({
           {/* 본문 */}
           <div className="flex flex-col gap-4 p-6 md:p-8">
             <div className="flex flex-wrap items-center gap-2">
+              <TeamBadge project={project} />
               {project.categories.map((cat) => {
                 const c = categoryMeta[cat].color;
                 return (

@@ -2,6 +2,7 @@ import { categoryMeta, roleLabel } from '../data/projects';
 import { useLang } from '../useLang';
 import type { Project } from '../types';
 import DeviceFrame from './DeviceFrame';
+import TeamBadge from './TeamBadge';
 
 export default function ProjectCard({
   project,
@@ -69,6 +70,7 @@ export default function ProjectCard({
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-neutral-100 to-transparent" />
 
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+          <TeamBadge project={project} />
           {project.categories.map((cat) => {
             const c = categoryMeta[cat].color;
             return (
