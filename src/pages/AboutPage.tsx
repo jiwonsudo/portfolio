@@ -148,7 +148,7 @@ export default function AboutPage() {
         ) : null}
 
         {/* 어학 · 자격증 */}
-        {/* 어학 — 점수가 핵심이라 크게 */}
+        {/* 어학 — 자격증과 같은 크기로, 점수는 이름 옆에 */}
         {languages.length > 0 ? (
           <div className="panel fade-up fade-up-3 mt-5">
             <div className="mb-5 flex items-center gap-2">
@@ -157,30 +157,25 @@ export default function AboutPage() {
                 {t('about.languages')}
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
               {languages.map((c) => {
                 const body = (
                   <>
-                    <span className="text-4xl leading-none font-extrabold tracking-tight text-[#be123c] tabular-nums">
-                      {c.detail}
+                    <span className="text-sm font-extrabold text-neutral-900">
+                      {lang === 'en' ? (c.nameEn ?? c.name) : c.name} {c.detail}
                     </span>
-                    <span className="text-left">
-                      <span className="block text-base font-extrabold text-neutral-900">
-                        {c.name}
-                      </span>
-                      <span className="block text-xs text-neutral-500 tabular-nums">
-                        {c.date} {lang === 'en' ? 'taken' : '응시'}
-                        {c.cert ? (
-                          <span className="ml-2 font-medium">
-                            {t('about.scoreConfirm')} ↗
-                          </span>
-                        ) : null}
-                      </span>
+                    <span className="text-xs text-neutral-500 tabular-nums">
+                      {c.date} {lang === 'en' ? 'taken' : '응시'}
                     </span>
+                    {c.cert ? (
+                      <span className="text-[10px] font-medium text-neutral-500">
+                        {t('about.scoreConfirm')} ↗
+                      </span>
+                    ) : null}
                   </>
                 );
                 const cls =
-                  'inline-flex items-center gap-4 rounded-xl border border-neutral-200 bg-white px-5 py-4';
+                  'inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2.5';
                 return c.cert ? (
                   <button
                     className={`${cls} cursor-pointer transition-colors hover:bg-neutral-100`}
@@ -222,7 +217,7 @@ export default function AboutPage() {
                 const body = (
                   <>
                     <span className="text-sm font-extrabold text-neutral-900">
-                      {c.name}
+                      {lang === 'en' ? (c.nameEn ?? c.name) : c.name}
                     </span>
                     <span className="text-xs text-neutral-500 tabular-nums">
                       {c.date} {when}

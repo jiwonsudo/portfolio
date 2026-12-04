@@ -78,6 +78,8 @@ export type Credential = {
   kind: string;
   kindEn: string;
   name: string;
+  /** 영문 이름 (없으면 name 그대로) */
+  nameEn?: string;
   /** 점수·등급 등 */
   detail?: string;
   /** 응시·취득·이수 시점 (YYYY.MM) */
@@ -103,7 +105,8 @@ export const credentials: Credential[] = [
   {
     kind: '자격증',
     kindEn: 'Certificate',
-    name: 'SQLD (SQL 개발자)',
+    name: '국가공인 SQL 개발자 자격증 (SQLD)',
+    nameEn: 'SQL Developer, Korean National Certification (SQLD)',
     date: '2026.12',
     cert: certs.find((c) => c.name.includes('SQLD')),
   },
