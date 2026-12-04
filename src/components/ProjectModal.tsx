@@ -3,6 +3,7 @@ import { categoryMeta, roleLabel, roleMeta } from '../data/projects';
 import { useLang } from '../useLang';
 import type { Project } from '../types';
 import TeamBadge from './TeamBadge';
+import { useAnimatedClose } from '../motion';
 
 export default function ProjectModal({
   project,
@@ -23,6 +24,7 @@ export default function ProjectModal({
   const accent = categoryMeta[project.categories[0]].color;
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const { closing, close } = useAnimatedClose(onClose);
 
   const go = (delta: number) =>
     setIndex((prev) => (prev + delta + images.length) % images.length);
@@ -34,7 +36,7 @@ export default function ProjectModal({
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        close();
         return;
       }
       if (e.key === 'ArrowLeft') go(-1);
@@ -80,8 +82,8 @@ export default function ProjectModal({
     <div
       aria-labelledby="project-modal-title"
       aria-modal
-      className="fixed inset-0 z-100 flex items-center justify-center bg-black/50 p-4 backdrop-blur-md"
-      onClick={onClose}
+      className={`modal-overlay fixed inset-0 z-100 flex items-center justify-center bg-black/50 p-4 backdrop-blur-md ${closing ? 'is-closing' : ''}`}
+      onClick={close}
       role="dialog"
     >
       <div
@@ -92,7 +94,7 @@ export default function ProjectModal({
         <button
           aria-label="닫기"
           className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-neutral-900/70 text-lg text-white backdrop-blur transition-colors hover:bg-neutral-900 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
-          onClick={onClose}
+          onClick={close}
           ref={closeRef}
           type="button"
         >
@@ -105,7 +107,8 @@ export default function ProjectModal({
             <div className="relative flex h-[46vh] items-center justify-center bg-neutral-100">
               <img
                 alt={`${project.title} 스크린샷 ${index + 1}`}
-                className="max-h-full max-w-full object-contain p-4"
+                className="img-swap max-h-full max-w-full object-contain p-4"
+                key={images[index]}
                 src={images[index]}
               />
 
@@ -259,19 +262,6 @@ export default function ProjectModal({
           </div>
         </div>
       </div>
-
-      <style>{`
-        .modal-pop {
-          animation: modal-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-        @keyframes modal-pop {
-          from { opacity: 0; transform: translateY(16px) scale(0.98); }
-          to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .modal-pop { animation: none; }
-        }
-      `}</style>
     </div>
   );
 }

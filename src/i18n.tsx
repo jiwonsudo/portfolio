@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { LangContext } from './lang-context';
+import { withViewTransition } from './motion';
 
 export type Lang = 'ko' | 'en';
 
@@ -119,7 +120,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   });
 
   const setLang = useCallback((next: Lang) => {
-    setLangState(next);
+    // 언어가 바뀔 때 글자가 툭 바뀌지 않게 화면 전체를 크로스페이드
+    withViewTransition(() => setLangState(next), 'lang');
     try {
       localStorage.setItem('lang', next);
     } catch {

@@ -1,4 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 import Footer from '../components/Footer';
 import ProjectCard from '../components/ProjectCard';
 import ProjectModal from '../components/ProjectModal';
@@ -11,6 +17,7 @@ import {
   roleMeta,
   roleOrder,
 } from '../data/projects';
+import { withViewTransition } from '../motion';
 import { useLang } from '../useLang';
 import type { Project, ProjectCategory, RoleTag } from '../types';
 
@@ -103,16 +110,17 @@ export default function ProjectsPage() {
 
   const openGroup = GROUPS.find((g) => g.key === group);
 
-  const pickGroup = (next: Group) => {
-    // 같은 묶음을 다시 누르면 닫고 전체로
-    if (next === 'all' || next === group) {
-      setGroup('all');
+  // 필터·정렬이 바뀌면 카드가 사라졌다 나타나는 대신 새 자리로 미끄러지게
+  const pickGroup = (next: Group) =>
+    withViewTransition(() => {
+      // 같은 묶음을 다시 누르면 닫고 전체로
+      setGroup(next === group ? 'all' : next);
       setFilter('All');
-      return;
-    }
-    setGroup(next);
-    setFilter('All');
-  };
+    }, 'grid');
+  const pickFilter = (next: Filter) =>
+    withViewTransition(() => setFilter(next), 'grid');
+  const pickOrder = (next: SortOrder) =>
+    withViewTransition(() => setSortOrder(next), 'grid');
 
   const filtered = projectList.filter((project) => matches(project, filter));
 
@@ -177,7 +185,7 @@ export default function ProjectsPage() {
             <div className="flex flex-wrap gap-2" role="group">
               <button
                 aria-pressed={group === 'all'}
-                className={`inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 ${
+                className={`inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 ${
                   group === 'all'
                     ? 'border-neutral-900 bg-neutral-900 text-white'
                     : 'border-neutral-200 text-neutral-600 hover:border-neutral-400'
@@ -195,7 +203,7 @@ export default function ProjectsPage() {
                 return (
                   <button
                     aria-expanded={open}
-                    className={`inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 ${
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 ${
                       open
                         ? 'border-neutral-900 bg-neutral-900 text-white'
                         : 'border-neutral-200 text-neutral-600 hover:border-neutral-400'
@@ -238,9 +246,9 @@ export default function ProjectsPage() {
                   return (
                     <button
                       aria-pressed={active}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
                       key={item}
-                      onClick={() => setFilter(active ? 'All' : item)}
+                      onClick={() => pickFilter(active ? 'All' : item)}
                       style={
                         active
                           ? {
@@ -270,13 +278,13 @@ export default function ProjectsPage() {
           <div className="flex gap-0.5 rounded-full border-[1.5px] border-neutral-200 bg-white p-0.5">
             {(['newest', 'oldest'] as const).map((order) => (
               <button
-                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${
                   sortOrder === order
                     ? 'bg-neutral-900 text-white'
                     : 'text-neutral-500 hover:text-neutral-900'
                 }`}
                 key={order}
-                onClick={() => setSortOrder(order)}
+                onClick={() => pickOrder(order)}
                 type="button"
               >
                 {order === 'newest' ? t('sort.newest') : t('sort.oldest')}
@@ -296,9 +304,10 @@ export default function ProjectsPage() {
         <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((project, i) => (
             <Reveal
-              className="h-full"
+              className="vt-card h-full"
               delay={(i % 3) * 80}
-              key={`${viewKey}-${project.slug}`}
+              key={project.slug}
+              style={{ '--vt-name': `pc-${project.slug}` } as CSSProperties}
             >
               <ProjectCard
                 onOpen={() => setSelected(project)}

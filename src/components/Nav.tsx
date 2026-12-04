@@ -16,7 +16,7 @@ export default function Nav() {
       {/* 글래스모피즘 바 — 반투명 + backdrop blur로 어떤 배경 위에서도 가독성 확보 */}
       <nav
         aria-label="주요 내비게이션"
-        className="mx-auto mt-3 flex max-w-6xl items-center justify-between gap-3 rounded-xl border border-white/50 bg-white/60 px-4 py-2.5 shadow-sm shadow-black/5 backdrop-blur-md md:px-8"
+        className="vt-nav mx-auto mt-3 flex max-w-6xl items-center justify-between gap-3 rounded-xl border border-white/50 bg-white/60 px-4 py-2.5 shadow-sm shadow-black/5 backdrop-blur-md md:px-8"
       >
         <NavLink
           className="shrink-0 rounded-md text-base font-semibold tracking-tight text-neutral-900 focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:outline-none md:text-lg"
@@ -28,9 +28,9 @@ export default function Nav() {
           {links.map((link) => (
             <NavLink
               className={({ isActive }) =>
-                `rounded-full px-2.5 py-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:outline-none sm:px-3 ${
+                `relative isolate rounded-full px-2.5 py-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:outline-none sm:px-3 ${
                   isActive
-                    ? 'bg-neutral-100 text-neutral-900'
+                    ? 'text-neutral-900'
                     : 'text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900'
                 }`
               }
@@ -38,7 +38,18 @@ export default function Nav() {
               key={link.to}
               to={link.to}
             >
-              {lang === 'en' ? link.labelEn : link.labelKo}
+              {({ isActive }) => (
+                <>
+                  {/* 활성 배경은 따로 그려서 페이지를 옮길 때 다음 메뉴로 미끄러지게 */}
+                  {isActive ? (
+                    <span
+                      aria-hidden
+                      className="vt-nav-pill absolute inset-0 -z-10 rounded-full bg-neutral-100"
+                    />
+                  ) : null}
+                  {lang === 'en' ? link.labelEn : link.labelKo}
+                </>
+              )}
             </NavLink>
           ))}
 

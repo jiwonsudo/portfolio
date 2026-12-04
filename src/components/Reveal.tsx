@@ -20,7 +20,10 @@ export default function Reveal({
   style?: CSSProperties;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
+  // 필터 전환 중에 새로 생긴 카드는 화면 전환이 등장 모션을 맡으므로 바로 보이게
+  const [shown, setShown] = useState(
+    () => document.documentElement.dataset.vt === 'grid',
+  );
 
   useEffect(() => {
     const el = ref.current;

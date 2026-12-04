@@ -159,3 +159,139 @@ body {
     animation: none;
   }
 }
+
+/* ───── 화면 전환 (View Transitions) ───── */
+/* 내비는 전환 중에도 제자리에, 활성 메뉴·언어 알약은 다음 위치로 미끄러짐 */
+.vt-nav {
+  view-transition-name: site-nav;
+}
+.vt-nav-pill {
+  view-transition-name: nav-pill;
+}
+.vt-lang-pill {
+  view-transition-name: lang-pill;
+}
+::view-transition-group(*) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 페이지 이동: 이전 화면은 빠르게 흐려지고, 다음 화면은 살짝 떠오르며 들어옴 */
+::view-transition-old(root) {
+  animation: vt-page-out 0.16s ease-out both;
+}
+::view-transition-new(root) {
+  animation: vt-page-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+@keyframes vt-page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* 언어 전환·필터: 제자리에서 크로스페이드 */
+html[data-vt='lang']::view-transition-old(root),
+html[data-vt='grid']::view-transition-old(root) {
+  animation: vt-page-out 0.2s ease-out both;
+}
+html[data-vt='lang']::view-transition-new(root),
+html[data-vt='grid']::view-transition-new(root) {
+  animation: vt-fade-in 0.26s ease-out both;
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 필터를 바꿀 때만 카드마다 이름을 붙여 새 자리로 이동시킴 */
+html[data-vt='grid'] .vt-card {
+  view-transition-name: var(--vt-name);
+}
+html[data-vt='grid']::view-transition-group(*) {
+  animation-duration: 0.42s;
+}
+html[data-vt='grid']::view-transition-old(*):only-child {
+  animation: vt-card-out 0.2s ease-in both;
+}
+html[data-vt='grid']::view-transition-new(*):only-child {
+  animation: vt-card-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+@keyframes vt-card-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes vt-card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* ───── 모달 열기·닫기 ───── */
+.modal-overlay {
+  animation: overlay-in 0.22s ease-out both;
+}
+.modal-overlay.is-closing {
+  animation: overlay-out 0.18s ease-in both;
+  pointer-events: none;
+}
+.modal-pop {
+  animation: modal-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.modal-overlay.is-closing .modal-pop {
+  animation: modal-out 0.18s ease-in both;
+}
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes overlay-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+/* 캐러셀 사진이 바뀔 때 크로스페이드 */
+.img-swap {
+  animation: vt-fade-in 0.3s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .modal-overlay,
+  .modal-pop,
+  .img-swap {
+    animation: none !important;
+  }
+}
+
+/* 미끄러지는 메뉴 알약이 글자를 덮지 않게 */
+::view-transition-group(nav-pill) {
+  mix-blend-mode: multiply;
+}

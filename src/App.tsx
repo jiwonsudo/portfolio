@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { useLayoutEffect, useEffect } from 'react';
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { trackPageview } from './analytics';
 import Nav from './components/Nav';
+import { usePageTransitions } from './motion';
 import { useLang } from './useLang';
 import AboutPage from './pages/AboutPage';
 import HomePage from './pages/HomePage';
@@ -11,8 +12,9 @@ import ProjectsPage from './pages/ProjectsPage';
 function ScrollToTop() {
   const { pathname } = useLocation();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
+  // 화면 전환 스냅샷이 새 페이지 맨 위를 찍도록, 그리기 직후(레이아웃 단계)에 즉시 스크롤
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
 
   return null;
@@ -31,6 +33,8 @@ function TrackPageviews() {
 
 export default function App() {
   const { t } = useLang();
+  const navigate = useNavigate();
+  usePageTransitions(navigate, import.meta.env.BASE_URL);
 
   return (
     <>

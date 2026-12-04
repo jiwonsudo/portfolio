@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useAnimatedClose } from '../motion';
 import { useLang } from '../useLang';
 
 /**
@@ -18,6 +19,7 @@ export default function ProfilePhotosModal({
   const { t } = useLang();
   const [index, setIndex] = useState(0);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const { closing, close } = useAnimatedClose(onClose);
 
   const go = (delta: number) =>
     setIndex((prev) => (prev + delta + photos.length) % photos.length);
@@ -28,7 +30,7 @@ export default function ProfilePhotosModal({
     closeRef.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') close();
       if (e.key === 'ArrowLeft') go(-1);
       if (e.key === 'ArrowRight') go(1);
     };
@@ -48,15 +50,15 @@ export default function ProfilePhotosModal({
     <div
       aria-labelledby="profile-photos-title"
       aria-modal
-      className="fixed inset-0 z-100 flex items-center justify-center bg-black/50 p-4 backdrop-blur-md"
-      onClick={onClose}
+      className={`modal-overlay fixed inset-0 z-100 flex items-center justify-center bg-black/50 p-4 backdrop-blur-md ${closing ? 'is-closing' : ''}`}
+      onClick={close}
       role="dialog"
     >
       {/* 닫기 버튼 (배경 위) */}
       <button
         aria-label="닫기"
         className="fixed top-5 right-5 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-lg text-white backdrop-blur transition-colors hover:bg-white/30 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
-        onClick={onClose}
+        onClick={close}
         ref={closeRef}
         type="button"
       >
@@ -160,19 +162,6 @@ export default function ProfilePhotosModal({
           </div>
         ) : null}
       </div>
-
-      <style>{`
-        .modal-pop {
-          animation: modal-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-        @keyframes modal-pop {
-          from { opacity: 0; transform: translateY(16px) scale(0.98); }
-          to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .modal-pop { animation: none; }
-        }
-      `}</style>
     </div>,
     document.body,
   );
