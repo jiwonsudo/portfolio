@@ -61,16 +61,6 @@ const matches = (project: Project, filter: Filter) =>
           ? !isTeamProject(project)
           : project.categories.includes(filter);
 
-const filterColor = (filter: Filter) =>
-  filter === 'All'
-    ? '#171717'
-    : isRole(filter)
-      ? roleMeta[roleOf(filter)].color
-      : filter === 'Team'
-        ? '#2563eb'
-        : filter === 'Solo'
-          ? '#525252'
-          : categoryMeta[filter].color;
 type SortOrder = 'newest' | 'oldest';
 
 const BATCH = 6; // 한 번에 노출/추가할 카드 수
@@ -167,13 +157,13 @@ export default function ProjectsPage() {
   const shown = sorted.slice(0, visible);
 
   return (
-    <main className="min-h-svh bg-white text-neutral-900">
-      <section className="mx-auto w-full max-w-6xl px-5 pt-32 pb-20 md:px-10 md:pt-40">
+    <main className="min-h-svh">
+      <section className="mx-auto w-full max-w-[85rem] px-5 pt-28 pb-28 md:px-10 md:pt-36">
         <Reveal>
-          <h1 className="text-[clamp(2.8rem,9vw,5.5rem)] leading-none font-extrabold text-neutral-900">
+          <h1 className="text-[clamp(3rem,10vw,8rem)] leading-none font-extrabold tracking-tighter">
             {t('projects.works')}
           </h1>
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-neutral-500 md:text-base">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mute break-keep">
             {t('projects.intro')}
           </p>
         </Reveal>
@@ -185,11 +175,7 @@ export default function ProjectsPage() {
             <div className="flex flex-wrap gap-2" role="group">
               <button
                 aria-pressed={group === 'all'}
-                className={`inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 ${
-                  group === 'all'
-                    ? 'border-neutral-900 bg-neutral-900 text-white'
-                    : 'border-neutral-200 text-neutral-600 hover:border-neutral-400'
-                }`}
+                className={`pick ${group === 'all' ? 'is-on' : ''}`}
                 onClick={() => pickGroup('all')}
                 type="button"
               >
@@ -203,11 +189,7 @@ export default function ProjectsPage() {
                 return (
                   <button
                     aria-expanded={open}
-                    className={`inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 ${
-                      open
-                        ? 'border-neutral-900 bg-neutral-900 text-white'
-                        : 'border-neutral-200 text-neutral-600 hover:border-neutral-400'
-                    }`}
+                    className={`pick ${open ? 'is-on' : ''}`}
                     key={g.key}
                     onClick={() => pickGroup(g.key)}
                     type="button"
@@ -236,32 +218,18 @@ export default function ProjectsPage() {
             {/* 세부 목차 — 고른 묶음의 항목만. 다시 누르면 선택 해제 */}
             {openGroup ? (
               <div
-                className="sub-in flex flex-wrap gap-2 rounded-2xl border border-neutral-200 bg-neutral-50 p-2"
+                className="sub-in flex flex-wrap gap-2"
                 key={openGroup.key}
                 role="group"
               >
                 {openGroup.items.map((item) => {
                   const active = filter === item;
-                  const c = filterColor(item);
                   return (
                     <button
                       aria-pressed={active}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 text-xs font-bold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                      className={`pick ${active ? 'is-on' : ''}`}
                       key={item}
                       onClick={() => pickFilter(active ? 'All' : item)}
-                      style={
-                        active
-                          ? {
-                              backgroundColor: c,
-                              borderColor: c,
-                              color: '#fff',
-                            }
-                          : {
-                              backgroundColor: '#fff',
-                              borderColor: '#e5e5e5',
-                              color: '#525252',
-                            }
-                      }
                       type="button"
                     >
                       {tabLabel(item)}
@@ -275,14 +243,11 @@ export default function ProjectsPage() {
             ) : null}
           </div>
 
-          <div className="flex gap-0.5 rounded-full border-[1.5px] border-neutral-200 bg-white p-0.5">
+          <div className="flex gap-2">
             {(['newest', 'oldest'] as const).map((order) => (
               <button
-                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 ${
-                  sortOrder === order
-                    ? 'bg-neutral-900 text-white'
-                    : 'text-neutral-500 hover:text-neutral-900'
-                }`}
+                aria-pressed={sortOrder === order}
+                className={`pick ${sortOrder === order ? 'is-on' : ''}`}
                 key={order}
                 onClick={() => pickOrder(order)}
                 type="button"
@@ -293,15 +258,12 @@ export default function ProjectsPage() {
           </div>
         </div>
 
-        <p className="mt-6 inline-flex items-center gap-2 rounded-md bg-neutral-100 px-3 py-2 text-xs font-medium text-neutral-600">
-          <span aria-hidden>👆</span>
-          {t('projects.hint')}
-        </p>
+        <p className="mt-6 text-[15px] text-mute">{t('projects.hint')}</p>
 
         <h2 className="sr-only">
           {lang === 'en' ? 'Project list' : '프로젝트 목록'}
         </h2>
-        <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((project, i) => (
             <Reveal
               className="vt-card h-full"

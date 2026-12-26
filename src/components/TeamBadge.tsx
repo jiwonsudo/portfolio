@@ -3,8 +3,8 @@ import { useLang } from '../useLang';
 import type { Project } from '../types';
 
 /**
- * 팀 / 개인 프로젝트 표시. 협업을 강조하려고 팀은 채운 파랑 + 인원,
- * 개인은 옅은 테두리로 한 단계 낮춘다. 태그 줄 맨 앞에 둔다.
+ * 팀 / 개인 프로젝트 표시. 협업을 강조하려고 팀은 검게 채우고 인원을 붙이고,
+ * 개인은 옅은 바탕으로 한 단계 낮춘다. 태그 줄 맨 앞에 둔다.
  */
 export default function TeamBadge({ project }: { project: Project }) {
   const { lang } = useLang();
@@ -17,7 +17,7 @@ export default function TeamBadge({ project }: { project: Project }) {
         : ` · ${project.teamSize}인`
       : '';
     return (
-      <span className="rounded-md bg-[#2563eb] px-2 py-0.5 text-[11px] font-bold whitespace-nowrap text-white">
+      <span className="tag tag-ink">
         {lang === 'en' ? 'Team project' : '팀 프로젝트'}
         {size}
       </span>
@@ -25,7 +25,7 @@ export default function TeamBadge({ project }: { project: Project }) {
   }
 
   return (
-    <span className="rounded-md border border-neutral-300 bg-white/90 px-2 py-0.5 text-[11px] font-medium whitespace-nowrap text-neutral-500">
+    <span className="tag">
       {lang === 'en' ? 'Solo project' : '개인 프로젝트'}
     </span>
   );

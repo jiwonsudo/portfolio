@@ -7,7 +7,7 @@ export type Lang = 'ko' | 'en';
 /** UI 문구 사전 (콘텐츠 데이터는 각 항목의 *En 필드로 전환) */
 const STRINGS = {
   ko: {
-    'home.role': '프론트엔드 기반 소프트웨어 엔지니어',
+    'home.role': '기획부터 개발까지 하는 소프트웨어 엔지니어',
     'home.headline1': '만들고, 측정하고,',
     'home.headline2': '다듬습니다.',
     'home.sub':
@@ -44,7 +44,7 @@ const STRINGS = {
     'common.skip': '본문으로 건너뛰기',
     'common.resume': '이력서',
     'contact.email': '이메일 보내기',
-    'contact.footerTitle': '새로운 기회를 찾고 있어요 👋',
+    'contact.footerTitle': '새로운 기회를 찾고 있어요',
     'contact.ready':
       '새로운 경험을 좋아해요. 재밌는 일이 있다면 편하게 연락 주세요!',
     'contact.quoteMeaning':
@@ -57,7 +57,7 @@ const STRINGS = {
     'notfound.home': '홈으로',
   },
   en: {
-    'home.role': 'Frontend-based software engineer',
+    'home.role': 'Software engineer who plans and builds',
     'home.headline1': 'I build, measure,',
     'home.headline2': 'and refine.',
     'home.sub':
@@ -94,7 +94,7 @@ const STRINGS = {
     'common.skip': 'Skip to content',
     'common.resume': 'Resume',
     'contact.email': 'Email me',
-    'contact.footerTitle': 'Open to new adventures 👋',
+    'contact.footerTitle': 'Open to new adventures',
     'contact.ready':
       'I love new experiences — got something fun? Feel free to reach out!',
     'contact.quoteMeaning':

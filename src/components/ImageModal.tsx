@@ -37,13 +37,13 @@ export default function ImageModal({
     <div
       aria-label={alt}
       aria-modal
-      className={`modal-overlay fixed inset-0 z-100 flex items-center justify-center bg-black/50 p-4 backdrop-blur-md ${closing ? 'is-closing' : ''}`}
+      className={`modal-overlay fixed inset-0 z-100 flex items-center justify-center bg-ink/80 p-4 ${closing ? 'is-closing' : ''}`}
       onClick={close}
       role="dialog"
     >
       <button
         aria-label="닫기"
-        className="fixed top-3 right-3 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-base text-white backdrop-blur transition-colors hover:bg-white/30 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:top-5 sm:right-5 sm:h-10 sm:w-10 sm:text-lg"
+        className="fixed top-3 right-3 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-base text-white transition-colors hover:bg-white/30 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:top-5 sm:right-5 sm:h-10 sm:w-10 sm:text-lg"
         onClick={close}
         ref={closeRef}
         type="button"
@@ -54,7 +54,7 @@ export default function ImageModal({
       <div className="modal-pop flex max-h-[80vh] max-w-4xl items-center justify-center sm:max-h-[85vh]">
         <img
           alt={alt}
-          className="max-h-[80vh] max-w-full rounded-2xl object-contain shadow-2xl sm:max-h-[85vh]"
+          className="max-h-[80vh] max-w-full rounded-2xl object-contain sm:max-h-[85vh]"
           onClick={(e) => e.stopPropagation()}
           src={src}
         />

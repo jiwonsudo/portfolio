@@ -134,7 +134,9 @@ export default function DeviceFrame({
         aria-hidden
         className="pointer-events-none absolute inset-0 h-full w-full object-contain"
         decoding="async"
-        {...(priority ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
+        {...(priority
+          ? { fetchPriority: 'high' as const }
+          : { loading: 'lazy' as const })}
         src={frame.src}
       />
     </div>

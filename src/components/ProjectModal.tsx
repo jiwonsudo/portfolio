@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { categoryMeta, roleLabel, roleMeta } from '../data/projects';
 import { useLang } from '../useLang';
 import type { Project } from '../types';
+import { toneOf } from '../tone';
 import TeamBadge from './TeamBadge';
 import { reducedMotion, useAnimatedClose } from '../motion';
 
@@ -23,7 +24,6 @@ export default function ProjectModal({
 
   const { lang, t, team } = useLang();
   const [index, setIndex] = useState(0);
-  const accent = categoryMeta[project.categories[0]].color;
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const { closing, close } = useAnimatedClose(onClose);
@@ -86,18 +86,18 @@ export default function ProjectModal({
     <div
       aria-labelledby="project-modal-title"
       aria-modal
-      className={`modal-overlay fixed inset-0 z-100 flex items-center justify-center bg-black/50 p-4 backdrop-blur-md ${closing ? 'is-closing' : ''}`}
+      className={`modal-overlay fixed inset-0 z-100 flex items-center justify-center bg-ink/70 p-3 md:p-6 ${closing ? 'is-closing' : ''}`}
       onClick={close}
       role="dialog"
     >
       <div
-        className="modal-pop relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl"
+        className="modal-pop relative flex max-h-[92svh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-paper"
         onClick={(e) => e.stopPropagation()}
         ref={panelRef}
       >
         <button
           aria-label="닫기"
-          className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-neutral-900/70 text-lg text-white backdrop-blur transition-colors hover:bg-neutral-900 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+          className="absolute top-4 right-4 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-ink text-lg text-white transition-transform duration-300 hover:rotate-90"
           onClick={close}
           ref={closeRef}
           type="button"
@@ -108,7 +108,10 @@ export default function ProjectModal({
         <div className="overflow-y-auto">
           {/* 캐러셀 */}
           {slides.length > 0 ? (
-            <div className="relative flex h-[46vh] items-center justify-center bg-neutral-100">
+            <div
+              className="relative flex h-[50svh] items-center justify-center bg-tile"
+              style={{ backgroundColor: toneOf(project) }}
+            >
               {slides[index] === project.video ? (
                 <video
                   aria-label={
@@ -139,7 +142,7 @@ export default function ProjectModal({
                 <>
                   <button
                     aria-label="이전"
-                    className="absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-lg font-bold shadow-md transition-transform hover:scale-110"
+                    className="absolute top-1/2 left-3 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-paper text-xl font-bold transition-transform hover:scale-110"
                     onClick={() => go(-1)}
                     type="button"
                   >
@@ -147,7 +150,7 @@ export default function ProjectModal({
                   </button>
                   <button
                     aria-label="다음"
-                    className="absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-lg font-bold shadow-md transition-transform hover:scale-110"
+                    className="absolute top-1/2 right-3 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-paper text-xl font-bold transition-transform hover:scale-110"
                     onClick={() => go(1)}
                     type="button"
                   >
@@ -162,7 +165,8 @@ export default function ProjectModal({
                         onClick={() => setIndex(i)}
                         style={{
                           width: i === index ? 20 : 8,
-                          backgroundColor: i === index ? accent : '#d4d4d4',
+                          backgroundColor:
+                            i === index ? '#0e0e0e' : 'rgba(14,14,14,0.3)',
                         }}
                         type="button"
                       />
@@ -174,95 +178,36 @@ export default function ProjectModal({
           ) : null}
 
           {/* 본문 */}
-          <div className="flex flex-col gap-4 p-6 md:p-8">
-            <div className="flex flex-wrap items-center gap-2">
-              <TeamBadge project={project} />
-              {project.categories.map((cat) => {
-                const c = categoryMeta[cat].color;
-                return (
-                  <span
-                    className="rounded-md px-2 py-0.5 text-[11px] font-medium"
-                    key={cat}
-                    style={{
-                      backgroundColor: `color-mix(in srgb, ${c} 16%, white)`,
-                      color: `color-mix(in srgb, ${c} 48%, black)`,
-                    }}
-                  >
-                    {lang === 'en'
-                      ? categoryMeta[cat].label
-                      : categoryMeta[cat].labelKo}
-                  </span>
-                );
-              })}
-              <span className="text-[11px] font-bold tracking-wide text-neutral-500">
-                {meta}
-              </span>
-            </div>
-
+          <div className="flex flex-col gap-6 p-6 md:p-10">
             <div>
               <h2
-                className="text-2xl leading-tight font-extrabold text-neutral-900"
+                className="text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.15] font-extrabold tracking-tight break-keep"
                 id="project-modal-title"
               >
                 {lang === 'en' ? project.title : project.titleKo}
               </h2>
-              <p className="mt-1 text-sm font-bold text-neutral-500">
+              <p className="mt-2 text-base text-mute">
                 {lang === 'en' ? project.titleKo : project.title} ·{' '}
-                {roleLabel(project.role, lang)}
+                {roleLabel(project.role, lang)} · {meta}
               </p>
             </div>
 
-            {project.roles.length > 0 ? (
-              <p className="flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="mr-1 font-bold text-neutral-900">
-                  {lang === 'en' ? 'My role' : '맡은 역할'}
-                </span>
-                {project.roles.map((r) => (
-                  <span
-                    className="rounded-full border border-neutral-300 px-2 py-0.5 font-semibold text-neutral-700"
-                    key={r}
-                  >
-                    {roleMeta[r][lang]}
-                  </span>
-                ))}
-              </p>
-            ) : null}
-
-            {project.contribution ? (
-              <div>
-                <h3 className="text-sm font-bold text-neutral-900">
-                  {t('modal.contribution')}
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-neutral-700 break-keep">
-                  {lang === 'en'
-                    ? (project.contributionEn ?? project.contribution)
-                    : project.contribution}
-                </p>
-              </div>
-            ) : null}
-
-            <p className="text-sm leading-relaxed text-neutral-600 break-keep">
-              {lang === 'en'
-                ? (project.detailEn ?? project.descriptionEn)
-                : (project.detail ?? project.description)}
-            </p>
-
             <div className="flex flex-wrap gap-1.5">
-              {project.stack.map((item) => (
-                <span
-                  className="rounded-md border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[11px] font-medium text-neutral-600"
-                  key={item}
-                >
-                  {item}
+              <TeamBadge project={project} />
+              {project.categories.map((cat) => (
+                <span className="tag" key={cat}>
+                  {lang === 'en'
+                    ? categoryMeta[cat].label
+                    : categoryMeta[cat].labelKo}
                 </span>
               ))}
             </div>
 
             {project.githubUrl || project.demoUrl ? (
-              <div className="flex flex-wrap gap-4 pt-1 text-xs font-bold">
+              <div className="flex flex-wrap gap-2.5">
                 {project.demoUrl ? (
                   <a
-                    className="text-neutral-900 underline underline-offset-4 transition-opacity hover:opacity-60"
+                    className="btn btn-solid"
                     href={project.demoUrl}
                     rel="noreferrer"
                     target="_blank"
@@ -272,7 +217,7 @@ export default function ProjectModal({
                 ) : null}
                 {project.githubUrl ? (
                   <a
-                    className="text-neutral-500 underline underline-offset-4 transition-colors hover:text-neutral-900"
+                    className="btn btn-line"
                     href={project.githubUrl}
                     rel="noreferrer"
                     target="_blank"
@@ -282,6 +227,43 @@ export default function ProjectModal({
                 ) : null}
               </div>
             ) : null}
+
+            {project.roles.length > 0 ? (
+              <div className="border-t border-line pt-5">
+                <h3 className="text-base font-bold">
+                  {lang === 'en' ? 'My role' : '맡은 역할'}
+                </h3>
+                <p className="mt-1 text-base text-mute">
+                  {project.roles.map((r) => roleMeta[r][lang]).join(', ')}
+                </p>
+              </div>
+            ) : null}
+
+            {project.contribution ? (
+              <div>
+                <h3 className="text-base font-bold">
+                  {t('modal.contribution')}
+                </h3>
+                <p className="mt-1 text-base leading-relaxed break-keep">
+                  {lang === 'en'
+                    ? (project.contributionEn ?? project.contribution)
+                    : project.contribution}
+                </p>
+              </div>
+            ) : null}
+
+            <p className="max-w-[68ch] text-base leading-[1.8] whitespace-pre-line break-keep">
+              {lang === 'en'
+                ? (project.detailEn ?? project.descriptionEn)
+                : (project.detail ?? project.description)}
+            </p>
+
+            <div className="border-t border-line pt-5">
+              <h3 className="text-base font-bold">{t('about.techTitle')}</h3>
+              <p className="mt-1 text-base leading-relaxed text-mute">
+                {project.stack.join(', ')}
+              </p>
+            </div>
           </div>
         </div>
       </div>

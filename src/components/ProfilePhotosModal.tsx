@@ -50,14 +50,14 @@ export default function ProfilePhotosModal({
     <div
       aria-labelledby="profile-photos-title"
       aria-modal
-      className={`modal-overlay fixed inset-0 z-100 flex items-center justify-center bg-black/50 p-4 backdrop-blur-md ${closing ? 'is-closing' : ''}`}
+      className={`modal-overlay fixed inset-0 z-100 flex items-center justify-center bg-ink/80 p-4 ${closing ? 'is-closing' : ''}`}
       onClick={close}
       role="dialog"
     >
       {/* 닫기 버튼 (배경 위) */}
       <button
         aria-label="닫기"
-        className="fixed top-5 right-5 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-lg text-white backdrop-blur transition-colors hover:bg-white/30 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+        className="fixed top-5 right-5 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-lg text-white transition-colors hover:bg-white/30 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
         onClick={close}
         ref={closeRef}
         type="button"
@@ -83,7 +83,7 @@ export default function ProfilePhotosModal({
               <button
                 aria-hidden={!isCenter}
                 aria-label={`사진 ${i + 1}`}
-                className="absolute aspect-3/4 h-full overflow-hidden rounded-2xl bg-neutral-800 shadow-2xl transition-all duration-500 focus-visible:outline-none"
+                className="absolute aspect-3/4 h-full overflow-hidden rounded-2xl bg-neutral-800 transition-all duration-500 focus-visible:outline-none"
                 key={src}
                 onClick={(e) => {
                   e.stopPropagation();
