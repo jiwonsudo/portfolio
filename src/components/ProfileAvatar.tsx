@@ -24,9 +24,9 @@ export default function ProfileAvatar({ alt }: { alt: string }) {
           alt={alt}
           className="aspect-square w-full rounded-3xl object-cover transition-[border-radius] duration-500 group-hover:rounded-[4rem]"
           fetchPriority="high"
-          height={640}
+          height={826}
           src={profilePhoto}
-          width={640}
+          width={826}
         />
         {profilePreviews.length > 0 ? (
           <span className="mt-3 flex items-center justify-between text-[15px] font-semibold">
