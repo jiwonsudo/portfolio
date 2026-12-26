@@ -55,6 +55,8 @@ src/
    src/assets/projects/<slug>/설명/  ← 모달 캐러셀용 (여러 장 가능)
    ```
 
+   영상이 있으면 같은 폴더에 mp4를 하나씩 넣습니다. `대표/`의 영상은 카드의 기기 화면에서 소리 없이 반복되고, `설명/`의 영상은 모달 첫 장에 나옵니다. 대표 사진은 영상이 뜨기 전 화면으로 쓰이니 함께 둡니다.
+
 2. [`src/data/projects.ts`](src/data/projects.ts)의 `projectsMeta` 배열 **맨 앞**(최신순)에 메타데이터를 추가합니다. `slug`는 폴더명과 동일하게.
 
 기술 스택 칩의 색상·링크는 [`src/data/techMeta.ts`](src/data/techMeta.ts)에서 관리하며, 등록되지 않은 스택은 회색 칩으로 안전하게 표시됩니다.

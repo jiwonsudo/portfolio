@@ -2,10 +2,13 @@ import type { CSSProperties } from 'react';
 import imacFront from '../assets/mockups/imac_front.webp';
 import iphoneFront from '../assets/mockups/iphone_front.webp';
 import type { ProjectDisplay } from '../types';
+import LoopVideo from './LoopVideo';
 
 type DeviceFrameProps = {
   variant: ProjectDisplay;
   src?: string;
+  /** 있으면 스크린샷 위에서 소리 없이 반복 재생한다 */
+  video?: string;
   alt: string;
   /** 프레임 래퍼에 추가할 클래스 (크기 지정 등) */
   className?: string;
@@ -45,6 +48,7 @@ const FRAMES = {
 export default function DeviceFrame({
   variant,
   src,
+  video,
   alt,
   className = '',
   objectPosition = 'center',
@@ -58,7 +62,7 @@ export default function DeviceFrame({
   // 'default' — 목업 없이 이미지만 부모 영역을 채운다
   if (variant === 'default') {
     return (
-      <div className={`h-full w-full ${className}`}>
+      <div className={`relative h-full w-full ${className}`}>
         {src ? (
           <img
             alt={alt}
@@ -68,6 +72,9 @@ export default function DeviceFrame({
             {...loadProps}
             src={src}
           />
+        ) : null}
+        {video ? (
+          <LoopVideo objectPosition={objectPosition} src={video} />
         ) : null}
       </div>
     );
@@ -116,6 +123,9 @@ export default function DeviceFrame({
             {...loadProps}
             src={src}
           />
+          {video ? (
+            <LoopVideo objectPosition={objectPosition} src={video} />
+          ) : null}
         </div>
       ) : null}
       {/* 기기 목업(베젤)을 위에 올려 화면 밖을 덮고 코너를 마스킹 */}

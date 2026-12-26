@@ -107,6 +107,7 @@ export const roleMeta: Record<
  * 팀 프로젝트는 내 담당만, 1인 개발은 한 일 전부(기획·디자인 포함).
  */
 const ROLES_BY_SLUG: Record<string, RoleTag[]> = {
+  mixy: ['Planning', 'UIUX', 'AppDev'],
   talkstage: ['Planning', 'UIUX', 'Frontend', 'Backend', 'AIData', 'DevOps'],
   'supha-go': ['Planning', 'AIData', 'SimulationDev', 'Frontend'],
   ripple: ['Planning', 'UIUX', 'Frontend'],
@@ -151,6 +152,18 @@ const imageModules = import.meta.glob(
 
 type Shots = { representative?: string; gallery: string[] };
 
+/**
+ * 영상은 사진과 같은 폴더에 mp4로 넣는다 (있는 프로젝트만):
+ *   대표/<한 개>.mp4 → 카드·홈 히어로의 기기 화면에서 소리 없이 반복
+ *   설명/<한 개>.mp4 → 모달 첫 장 (소리·재생 조작 가능)
+ * 대표 사진은 영상이 뜨기 전 화면과 모션 줄이기 설정에서 그대로 쓰인다.
+ */
+const videoModules = import.meta.glob('../assets/projects/*/*/*.mp4', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+}) as Record<string, string>;
+
 // macOS 파일명은 NFD(분해형)로 저장돼 소스의 NFC 리터럴과 다를 수 있어 정규화 후 비교한다.
 const REPRESENTATIVE = '대표'.normalize('NFC');
 
@@ -167,6 +180,18 @@ for (const path of Object.keys(imageModules).sort()) {
   }
 }
 
+const videosBySlug: Record<string, Pick<Project, 'heroVideo' | 'video'>> = {};
+for (const path of Object.keys(videoModules)) {
+  const match = path.match(/\/projects\/([^/]+)\/([^/]+)\//);
+  if (!match) continue;
+  const videos = (videosBySlug[match[1]] ??= {});
+  if (match[2].normalize('NFC') === REPRESENTATIVE) {
+    videos.heroVideo = videoModules[path];
+  } else {
+    videos.video = videoModules[path];
+  }
+}
+
 function imagesFor(slug: string): Pick<Project, 'image' | 'gallery'> {
   const shots = shotsBySlug[slug] ?? { gallery: [] };
   const image = shots.representative ?? shots.gallery[0];
@@ -180,7 +205,33 @@ function imagesFor(slug: string): Pick<Project, 'image' | 'gallery'> {
  * 1. src/assets/projects/<slug>/대표/ 에 대표 사진 한 장, 설명/ 에 설명 사진들을 넣는다
  * 2. 아래 배열 맨 앞(최신순)에 메타데이터를 추가 (slug 는 폴더명과 동일하게)
  */
-const projectsMeta: Omit<Project, 'image' | 'gallery' | 'roles'>[] = [
+const projectsMeta: Omit<
+  Project,
+  'image' | 'gallery' | 'heroVideo' | 'video' | 'roles'
+>[] = [
+  {
+    slug: 'mixy',
+    title: 'Mixy',
+    titleKo: 'Mixy | 원하는 믹스를 내 손으로',
+    categories: ['App', 'Design'],
+    display: 'mobile',
+    date: 'Dec 2026',
+    role: '1인 개발',
+    description:
+      '노래 두 곡을 고르면 박자와 키를 맞춰 주고, 디제잉을 몰라도 폰만으로 나만의 리믹스 mp3를 만드는 iOS 앱',
+    descriptionEn:
+      'An iOS app that matches the beat and key of any two songs, so people who have never DJed can make their own remix mp3 on a phone',
+    detail:
+      '듣고 싶은 리믹스가 없을 때, 폰만 쓰는 사람도 직접 만들 수 있게 한 iOS 앱입니다. 전문 디제잉 장비를 그대로 옮기는 대신, 음악 용어를 몰라도 두 곡만 고르면 시작할 수 있게 했습니다. 곡을 불러오면 앱이 BPM·첫 박·키를 분석해 두 곡을 맞추고, 보이스·악기·베이스·드럼으로 나눕니다. 다음 곡으로 넘어가는 부분만 꾸미는 트랜지션 모드와, 덱 두 개를 직접 만지는 퍼포먼스 모드가 있습니다. 퍼포먼스에서는 곡 전체 파형을 보며 핫큐로 바로 이동하고, 소리를 따로 켜고 끄고, 필터·에코 같은 효과를 노브로 돌릴 수 있습니다. 박자에 딱 맞춰 주는 퀀타이즈는 모드마다 켜고 끌 수 있습니다. 처음 쓰는 사람을 위해 지금 누를 버튼만 또렷하게 보여 주는 믹싱 기초 코스를 넣었고, 화면 모드·버튼 색·파형·앱 아이콘도 취향대로 바꿀 수 있습니다. 완성한 리믹스는 320kbps mp3로 저장하거나 믹싱하는 소리를 그대로 녹음할 수 있고, 저장한 뒤에도 만들던 상태 그대로 다시 열립니다. 목소리 분리는 iOS에 들어 있는 AUSoundIsolation으로, 나머지 반주는 Accelerate를 쓴 신호 처리로 나누며, 모든 처리가 기기 안에서 이루어져 음원이 밖으로 나가지 않습니다.',
+    detailEn:
+      "Mixy is an iOS app for making the remix you wish existed, using nothing but a phone. Rather than copying professional DJ gear, it lets you start by picking two songs, with no music vocabulary needed. When songs are loaded, the app analyses BPM, first beat and key, lines the two up, and splits each into voice, instruments, bass and drums. Transition mode focuses on the moment one song hands over to the next, while Performance mode gives you two decks to play by hand: jump to hot cues along a full-song waveform, switch each sound on and off, and turn a knob for effects such as filter and echo. Quantize, which snaps everything to the beat, can be switched on or off per mode. A guided mixing course spotlights only the button to press next, and the appearance, button colours, waveforms and app icon can all be customised. A finished remix is saved as a 320 kbps mp3 or recorded live as you mix, and saved remixes reopen exactly as you left them. Voices are separated with iOS's built-in AUSoundIsolation and the rest is split with signal processing built on Accelerate; everything runs on the device, so songs never leave the phone.",
+    contribution:
+      '기획부터 UI/UX 디자인, iOS 개발까지 혼자 진행했습니다. 처음 쓰는 사람도 막히지 않게 간편한 모드와 직접 만지는 모드를 나누고, 믹싱 기초 코스와 색 세트, 두 원이 녹아 섞이는 앱 아이콘까지 하나의 톤으로 맞췄습니다.',
+    contributionEn:
+      'I worked on it solo, from planning and UI/UX design to iOS development. I split the app into a simple mode and a hands-on mode so first-time users never get stuck, and gave the mixing course, colour sets and the app icon of two circles melting together one consistent look.',
+    stack: ['Swift', 'SwiftUI', 'AVFoundation', 'Accelerate', 'LAME'],
+    githubUrl: 'https://github.com/jiwonsudo/mixy',
+  },
   {
     slug: 'talkstage',
     title: 'Talkstage',
@@ -724,4 +775,5 @@ export const projectList: Project[] = projectsMeta.map((meta) => ({
   // 적어 둔 순서 = 비중 순서(핵심 역할이 앞)
   roles: ROLES_BY_SLUG[meta.slug] ?? [],
   ...imagesFor(meta.slug),
+  ...videosBySlug[meta.slug],
 }));

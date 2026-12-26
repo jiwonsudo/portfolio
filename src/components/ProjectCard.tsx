@@ -40,6 +40,7 @@ export default function ProjectCard({
               objectPosition="top"
               priority={priority}
               src={project.image}
+              video={project.heroVideo}
               variant="mobile"
             />
           </div>
@@ -51,6 +52,7 @@ export default function ProjectCard({
               objectPosition="top"
               priority={priority}
               src={project.image}
+              video={project.heroVideo}
               variant="desktop"
             />
           </div>
@@ -61,6 +63,7 @@ export default function ProjectCard({
               objectPosition="top"
               priority={priority}
               src={project.image}
+              video={project.heroVideo}
               variant="default"
             />
           </div>

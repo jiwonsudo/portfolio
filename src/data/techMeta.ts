@@ -177,6 +177,26 @@ export const techMeta: Record<string, TechMeta> = {
     color: '#F05138',
     category: 'Mobile',
   },
+  SwiftUI: {
+    url: 'https://developer.apple.com/swiftui/',
+    color: '#0A84FF',
+    category: 'Mobile',
+  },
+  AVFoundation: {
+    url: 'https://developer.apple.com/av-foundation/',
+    color: '#5E5CE6',
+    category: 'Mobile',
+  },
+  Accelerate: {
+    url: 'https://developer.apple.com/documentation/accelerate',
+    color: '#475569',
+    category: 'Mobile',
+  },
+  LAME: {
+    url: 'https://lame.sourceforge.io',
+    color: '#64748B',
+    category: 'Mobile',
+  },
   Alamofire: {
     url: 'https://github.com/Alamofire/Alamofire',
     color: '#FF7000',

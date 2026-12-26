@@ -62,6 +62,10 @@ export type Project = {
   demoLabel?: string;
   /** 대표 스크린샷 (기기 프레임 안에 전시) */
   image?: string;
+  /** 카드·홈 히어로의 기기 화면에서 소리 없이 반복 재생할 영상 */
+  heroVideo?: string;
+  /** 모달 첫 장에서 재생할 영상 (소리 있음) */
+  video?: string;
   /** 모달 캐러셀용 추가 사진들 — 생략 시 image 하나로 대체 */
   gallery?: string[];
   /** 대표작으로 강조할지 여부 */

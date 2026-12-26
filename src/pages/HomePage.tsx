@@ -292,6 +292,7 @@ export default function HomePage() {
                     fit="cover"
                     objectPosition="top"
                     src={hero.image}
+                    video={hero.heroVideo}
                     variant={
                       hero.display === 'default' ? 'mobile' : hero.display
                     }
