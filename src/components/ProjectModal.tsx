@@ -123,6 +123,7 @@ export default function ProjectModal({
                   loop
                   muted
                   playsInline
+                  poster={project.image}
                   src={project.video}
                 />
               ) : (
