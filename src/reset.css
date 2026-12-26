@@ -57,6 +57,11 @@ html {
   opacity: 1;
   transform: none;
 }
+.reveal.is-instant {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;

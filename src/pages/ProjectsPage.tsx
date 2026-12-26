@@ -152,21 +152,23 @@ export default function ProjectsPage() {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [hasMore, sorted.length]);
+    // visible이 바뀔 때마다 다시 관찰한다 — 새 카드를 붙인 뒤에도 트리거가 여전히
+    // 범위 안이면 관찰자가 다시 울리지 않아 목록이 중간에 멈춘다
+  }, [hasMore, sorted.length, visible]);
 
   const shown = sorted.slice(0, visible);
 
   return (
     <main className="min-h-svh">
       <section className="mx-auto w-full max-w-[85rem] px-5 pt-28 pb-28 md:px-10 md:pt-36">
-        <Reveal>
+        <header>
           <h1 className="text-[clamp(3rem,10vw,8rem)] leading-none font-extrabold tracking-tighter">
             {t('projects.works')}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mute break-keep">
             {t('projects.intro')}
           </p>
-        </Reveal>
+        </header>
 
         {/* 카테고리 필터 + 정렬 */}
         <div className="mt-12 flex flex-wrap items-start justify-between gap-4">
